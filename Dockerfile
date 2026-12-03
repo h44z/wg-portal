@@ -52,6 +52,7 @@ COPY --from=builder /build/dist/wg-portal /
 ######
 FROM alpine:3.24
 # Install OS-level dependencies
+RUN apk upgrade --no-cache
 RUN apk add --no-cache bash curl iptables nftables openresolv wireguard-tools tzdata
 # Setup timezone
 ENV TZ=UTC
