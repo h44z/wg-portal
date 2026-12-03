@@ -182,19 +182,10 @@ func encodeAmneziaWGSockaddr(endpoint *net.UDPAddr) ([]byte, error) {
 	return data, nil
 }
 
-// Validate lengths before using netlink's attribute decoder, including padding
-// that would otherwise let a truncated attribute panic during decoding.
+// With an aligned buffer, a valid attribute and its padding both fit.
 func amneziaWGAttrs(data []byte) ([]syscall.NetlinkRouteAttr, error) {
-	for rest := data; len(rest) != 0; {
-		if len(rest) < unix.SizeofRtAttr {
-			return nil, fmt.Errorf("truncated AmneziaWG attribute")
-		}
-		length := int(nl.NativeEndian().Uint16(rest))
-		padded := (length + 3) &^ 3
-		if length < unix.SizeofRtAttr || padded > len(rest) {
-			return nil, fmt.Errorf("invalid AmneziaWG attribute length")
-		}
-		rest = rest[padded:]
+	if len(data)%unix.RTA_ALIGNTO != 0 {
+		return nil, fmt.Errorf("unaligned AmneziaWG attributes")
 	}
 	return nl.ParseRouteAttr(data)
 }

@@ -95,17 +95,3 @@ func (c AmneziaWGController) SaveInterface(ctx context.Context, id domain.Interf
 	}
 	return c.updateLowLevelInterface(iface)
 }
-
-func (c AmneziaWGController) DeleteInterface(_ context.Context, id domain.InterfaceIdentifier) error {
-	link, err := c.nl.LinkByName(string(id))
-	if err != nil {
-		if _, ok := errors.AsType[netlink.LinkNotFoundError](err); ok {
-			return nil
-		}
-		return err
-	}
-	if link.Type() != "amneziawg" {
-		return fmt.Errorf("interface %s is not an AmneziaWG kernel device", id)
-	}
-	return c.nl.LinkDel(link)
-}

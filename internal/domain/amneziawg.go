@@ -2,8 +2,6 @@ package domain
 
 import (
 	"fmt"
-	"maps"
-	"slices"
 	"strconv"
 	"strings"
 
@@ -68,13 +66,4 @@ func ParseAmneziaWGRange(value string, bits int) (uint64, uint64, error) {
 		return 0, 0, fmt.Errorf("invalid range")
 	}
 	return lo, hi, nil
-}
-
-// ConfigLines is deterministic so saved files and QR codes use the same options.
-func (o AmneziaWGOptions) ConfigLines() string {
-	var result strings.Builder
-	for _, key := range slices.Sorted(maps.Keys(o)) {
-		_, _ = fmt.Fprintf(&result, "%s = %s\n", key, o[key])
-	}
-	return result.String()
 }

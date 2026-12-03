@@ -17,9 +17,9 @@
 
 # Core settings
 PrivateKey = {{ .Interface.KeyPair.PrivateKey }}
-{{- if .Interface.AmneziaWG }}
-{{ .Interface.AmneziaWG.ConfigLines -}}
-{{- end }}
+{{- with .Interface.AmneziaWG }}
+{{ range $key, $value := . }}{{ $key }} = {{ $value }}
+{{ end }}{{ end }}
 Address = {{ CidrsToString .Interface.Addresses }}
 
 # Misc. settings (optional)
