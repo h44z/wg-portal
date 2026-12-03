@@ -40,6 +40,22 @@ func (c *ControllerManager) init() error {
 		return err
 	}
 
+	if awg := c.cfg.Backend.AmneziaWG; awg.Enabled {
+		controller, err := wgcontroller.NewAmneziaWGController(c.cfg)
+		if err != nil {
+			return fmt.Errorf("failed to create AmneziaWG controller: %w", err)
+		}
+		c.controllers[config.AmneziaWGBackendName] = backendInstance{
+			Config: config.BackendBase{
+				Id:                config.AmneziaWGBackendName,
+				DisplayName:       "AmneziaWG",
+				Type:              config.AmneziaWGBackendName,
+				IgnoredInterfaces: awg.IgnoredInterfaces,
+			},
+			Implementation: controller,
+		}
+	}
+
 	if err := c.registerMikrotikControllers(); err != nil {
 		return err
 	}
@@ -162,7 +178,8 @@ func (c *ControllerManager) getController(
 	}
 
 	controller, exists := c.controllers[backend]
-	if !exists {
+	// A disabled AmneziaWG backend must never dispatch to ordinary WireGuard.
+	if !exists && backend != config.AmneziaWGBackendName {
 		controller, exists = c.controllers[config.LocalBackendName] // Fallback to local controller
 		if !exists {
 			// If the local controller is also not found, panic

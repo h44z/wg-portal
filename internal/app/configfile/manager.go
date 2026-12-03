@@ -195,22 +195,20 @@ func (m Manager) GetPeerConfig(ctx context.Context, id domain.PeerIdentifier, st
 	if err := domain.ValidateUserAccessRights(ctx, peer.UserIdentifier); err != nil {
 		return nil, err
 	}
+	iface, err := m.wg.GetInterface(ctx, peer.InterfaceIdentifier)
+	if err != nil {
+		return nil, fmt.Errorf("failed to load parent interface: %w", err)
+	}
+	if iface.Backend == config.AmneziaWGBackendName {
+		peer.Interface.AmneziaWG = iface.AmneziaWG
+	}
 
 	return m.tplHandler.GetPeerConfig(peer, style)
 }
 
 // GetPeerConfigQrCode returns a QR code image containing the configuration for the given peer.
 func (m Manager) GetPeerConfigQrCode(ctx context.Context, id domain.PeerIdentifier, style string) (io.Reader, error) {
-	peer, err := m.wg.GetPeer(ctx, id)
-	if err != nil {
-		return nil, fmt.Errorf("failed to fetch peer %s: %w", id, err)
-	}
-
-	if err := domain.ValidateUserAccessRights(ctx, peer.UserIdentifier); err != nil {
-		return nil, err
-	}
-
-	cfgData, err := m.tplHandler.GetPeerConfig(peer, style)
+	cfgData, err := m.GetPeerConfig(ctx, id, style)
 	if err != nil {
 		return nil, fmt.Errorf("failed to get peer config for %s: %w", id, err)
 	}

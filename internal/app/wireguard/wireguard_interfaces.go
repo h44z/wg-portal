@@ -12,7 +12,6 @@ import (
 
 	"github.com/h44z/wg-portal/internal/app"
 	"github.com/h44z/wg-portal/internal/app/audit"
-	"github.com/h44z/wg-portal/internal/config"
 	"github.com/h44z/wg-portal/internal/domain"
 )
 
@@ -220,12 +219,15 @@ func (m Manager) RestoreInterfaceState(
 			continue // ignore filtered interface
 		}
 
+		controller := m.wg.GetController(iface)
+		if controller == nil {
+			slog.Warn("skipping restore for disabled backend", "interface", iface.Identifier, "backend", iface.Backend)
+			continue
+		}
 		peers, err := m.db.GetInterfacePeers(ctx, iface.Identifier)
 		if err != nil {
 			return fmt.Errorf("failed to load peers for %s: %w", iface.Identifier, err)
 		}
-
-		controller := m.wg.GetController(iface)
 
 		_, err = controller.GetInterface(ctx, iface.Identifier)
 		if err != nil && !iface.IsDisabled() {
@@ -284,7 +286,7 @@ func (m Manager) RestoreInterfaceState(
 		// restore peers
 		for _, peer := range peers {
 			switch {
-			case iface.IsDisabled() && iface.Backend == config.LocalBackendName: // if interface is disabled, delete all peers
+			case iface.IsDisabled() && iface.Backend.IsLocal(): // if interface is disabled, delete all peers
 				if err := controller.DeletePeer(ctx, iface.Identifier,
 					peer.Identifier); err != nil {
 					return fmt.Errorf("failed to remove peer %s for disabled interface %s: %w",
@@ -380,6 +382,7 @@ func (m Manager) PrepareInterface(ctx context.Context) (*domain.Interface, error
 		CreatedAt:                  time.Now(),
 		UpdatedAt:                  time.Now(),
 		Identifier:                 id,
+		Backend:                    domain.InterfaceBackend(m.cfg.Backend.Default),
 		KeyPair:                    kp,
 		ListenPort:                 port,
 		Addresses:                  ips,
@@ -485,6 +488,11 @@ func (m Manager) DeleteInterface(ctx context.Context, id domain.InterfaceIdentif
 		return fmt.Errorf("deletion not allowed: %w", err)
 	}
 
+	controller := m.wg.GetController(*existingInterface)
+	if controller == nil {
+		return fmt.Errorf("backend %s is disabled", existingInterface.Backend)
+	}
+
 	m.bus.Publish(app.TopicRouteRemove, domain.RoutingTableInfo{
 		Interface:  *existingInterface,
 		AllowedIps: existingInterface.GetAllowedIPs(existingPeers),
@@ -507,11 +515,11 @@ func (m Manager) DeleteInterface(ctx context.Context, id domain.InterfaceIdentif
 		return fmt.Errorf("pre-delete actions failed: %w", err)
 	}
 
-	if err := m.deleteInterfacePeers(ctx, existingInterface, existingPeers); err != nil {
+	if err := m.deleteInterfacePeers(ctx, controller, existingInterface, existingPeers); err != nil {
 		return fmt.Errorf("peer deletion failure: %w", err)
 	}
 
-	if err := m.wg.GetController(*existingInterface).DeleteInterface(ctx, id); err != nil {
+	if err := controller.DeleteInterface(ctx, id); err != nil {
 		return fmt.Errorf("wireguard deletion failure: %w", err)
 	}
 
@@ -543,6 +551,18 @@ func (m Manager) saveInterface(ctx context.Context, iface *domain.Interface) (
 		return nil, fmt.Errorf("interface validation failed: %w", err)
 	}
 
+	controller := m.wg.GetController(*iface)
+	if controller == nil {
+		return nil, fmt.Errorf("backend %s is disabled", iface.Backend)
+	}
+	if awg, ok := controller.(interface {
+		ValidateOptions(domain.AmneziaWGOptions) error
+	}); ok {
+		if err := awg.ValidateOptions(iface.AmneziaWG); err != nil {
+			return nil, err
+		}
+	}
+
 	oldEnabled, newEnabled, routeTableChanged := false, !iface.IsDisabled(), false // if the interface did not exist, we assume it was not enabled
 	oldInterface, err := m.db.GetInterface(ctx, iface.Identifier)
 	if err == nil {
@@ -560,9 +580,16 @@ func (m Manager) saveInterface(ctx context.Context, iface *domain.Interface) (
 	err = m.db.SaveInterface(ctx, iface.Identifier, func(i *domain.Interface) (*domain.Interface, error) {
 		iface.CopyCalculatedAttributes(i)
 
-		err := m.wg.GetController(*iface).SaveInterface(ctx, iface.Identifier,
+		err := controller.SaveInterface(ctx, iface.Identifier,
 			func(pi *domain.PhysicalInterface) (*domain.PhysicalInterface, error) {
+				// Only a recreated link needs saved defaults. Existing links supply their current options.
+				if pi.ImportSource == domain.ControllerTypeAmneziaWG && pi.GetExtras() == nil {
+					pi.SetExtras(domain.AmneziaWGInterfaceExtras{Options: i.AmneziaWG})
+				}
 				domain.MergeToPhysicalInterface(pi, iface)
+				if extras, ok := pi.GetExtras().(domain.AmneziaWGInterfaceExtras); ok {
+					iface.AmneziaWG = extras.Options
+				}
 				return pi, nil
 			})
 		if err != nil {
@@ -633,13 +660,13 @@ func (m Manager) saveInterface(ctx context.Context, iface *domain.Interface) (
 	}
 
 	// If the interface has just been enabled, restore its peers on the physical controller
-	if !oldEnabled && newEnabled && iface.Backend == config.LocalBackendName {
+	if !oldEnabled && newEnabled && iface.Backend.IsLocal() {
 		peers, err := m.db.GetInterfacePeers(ctx, iface.Identifier)
 		if err != nil {
 			return nil, fmt.Errorf("failed to load peers for interface %s: %w", iface.Identifier, err)
 		}
 		for _, peer := range peers {
-			saveErr := m.wg.GetController(*iface).SavePeer(ctx, iface.Identifier, peer.Identifier,
+			saveErr := controller.SavePeer(ctx, iface.Identifier, peer.Identifier,
 				func(pp *domain.PhysicalPeer) (*domain.PhysicalPeer, error) {
 					domain.MergeToPhysicalPeer(pp, &peer)
 					return pp, nil
@@ -1067,9 +1094,9 @@ func (m Manager) importPeer(ctx context.Context, in *domain.Interface, p *domain
 	return nil
 }
 
-func (m Manager) deleteInterfacePeers(ctx context.Context, iface *domain.Interface, allPeers []domain.Peer) error {
+func (m Manager) deleteInterfacePeers(ctx context.Context, controller domain.InterfaceController, iface *domain.Interface, allPeers []domain.Peer) error {
 	for _, peer := range allPeers {
-		err := m.wg.GetController(*iface).DeletePeer(ctx, iface.Identifier, peer.Identifier)
+		err := controller.DeletePeer(ctx, iface.Identifier, peer.Identifier)
 		if err != nil && !errors.Is(err, os.ErrNotExist) {
 			return fmt.Errorf("wireguard peer deletion failure for %s: %w", peer.Identifier, err)
 		}

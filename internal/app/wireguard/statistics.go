@@ -116,7 +116,11 @@ func (c *StatisticsCollector) collectInterfaceData(ctx context.Context) {
 			}
 
 			for _, in := range interfaces {
-				physicalInterface, err := c.wg.GetController(in).GetInterface(ctx, in.Identifier)
+				controller := c.wg.GetController(in)
+				if controller == nil {
+					continue
+				}
+				physicalInterface, err := controller.GetInterface(ctx, in.Identifier)
 				if err != nil {
 					slog.Warn("failed to load physical interface for data collection", "interface", in.Identifier,
 						"error", err)
@@ -181,7 +185,11 @@ func (c *StatisticsCollector) collectPeerData(ctx context.Context) {
 			}
 
 			for _, in := range interfaces {
-				peers, err := c.wg.GetController(in).GetPeers(ctx, in.Identifier)
+				controller := c.wg.GetController(in)
+				if controller == nil {
+					continue
+				}
+				peers, err := controller.GetPeers(ctx, in.Identifier)
 				if err != nil {
 					slog.Warn("failed to fetch peers for data collection", "interface", in.Identifier, "error", err)
 					continue
@@ -331,6 +339,10 @@ func (c *StatisticsCollector) enqueuePingChecks(ctx context.Context) {
 			}
 
 			for _, in := range interfaces {
+				controller := c.wg.GetController(in)
+				if controller == nil {
+					continue
+				}
 				peers, err := c.db.GetInterfacePeers(ctx, in.Identifier)
 				if err != nil {
 					slog.Warn("failed to fetch peers for ping checks", "interface", in.Identifier, "error", err)
@@ -411,7 +423,11 @@ func (c *StatisticsCollector) isPeerPingable(
 		return false
 	}
 
-	stats, err := c.wg.GetControllerByName(backend).PingAddresses(ctx, checkAddr)
+	controller := c.wg.GetControllerByName(backend)
+	if controller == nil {
+		return false
+	}
+	stats, err := controller.PingAddresses(ctx, checkAddr)
 	if err != nil {
 		slog.Debug("failed to ping peer", "peer", peer.Identifier, "error", err)
 		return false
