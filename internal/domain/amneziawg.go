@@ -16,9 +16,6 @@ type AmneziaWGOptions map[string]string
 
 // Validate checks the custom parameters against the official limits.
 func (o AmneziaWGOptions) Validate() error {
-	if len(o) == 0 {
-		return nil
-	}
 	for key, value := range o {
 		if strings.ContainsAny(value, "\r\n\x00#") || len(value) > 4096 {
 			return fmt.Errorf("invalid AmneziaWG option %s: %w", key, ErrInvalidData)
@@ -28,9 +25,9 @@ func (o AmneziaWGOptions) Validate() error {
 		case "Jc", "Jmin", "Jmax", "S1", "S2", "S3", "S4":
 			_, err = strconv.ParseUint(value, 10, 16)
 		case "H1", "H2", "H3", "H4":
-			err = validateAmneziaWGRange(value, 32)
+			_, _, err = ParseAmneziaWGRange(value, 32)
 		case "ContentPaddingAddition", "RekeyAfterTime", "RekeyTimeout", "RejectAfterTime", "KeepaliveTimeout", "MaxHandshakeAttempts":
-			err = validateAmneziaWGRange(value, 16)
+			_, _, err = ParseAmneziaWGRange(value, 16)
 		case "I1", "I2", "I3", "I4", "I5":
 			// The kernel validates the CPS description; it must stay on one line.
 			if value == "" {
@@ -49,34 +46,28 @@ func (o AmneziaWGOptions) Validate() error {
 			return fmt.Errorf("invalid AmneziaWG option %s: %w", key, ErrInvalidData)
 		}
 	}
-	if min, ok := o["Jmin"]; ok {
-		if max, ok := o["Jmax"]; ok {
-			lo, _ := strconv.ParseUint(min, 10, 16)
-			hi, _ := strconv.ParseUint(max, 10, 16)
-			if lo > hi {
-				return fmt.Errorf("AmneziaWG Jmin exceeds Jmax: %w", ErrInvalidData)
-			}
+	if min, max := o["Jmin"], o["Jmax"]; min != "" && max != "" {
+		lo, _ := strconv.ParseUint(min, 10, 16)
+		hi, _ := strconv.ParseUint(max, 10, 16)
+		if lo > hi {
+			return fmt.Errorf("AmneziaWG Jmin exceeds Jmax: %w", ErrInvalidData)
 		}
 	}
 	return nil
 }
 
-func validateAmneziaWGRange(value string, bits int) error {
-	parts := strings.Split(value, "-")
-	if len(parts) > 2 {
-		return fmt.Errorf("invalid range")
+// ParseAmneziaWGRange parses a single unsigned value or an inclusive low-high range.
+func ParseAmneziaWGRange(value string, bits int) (uint64, uint64, error) {
+	low, high, hasRange := strings.Cut(value, "-")
+	lo, err := strconv.ParseUint(low, 10, bits)
+	if err != nil || !hasRange {
+		return lo, lo, err
 	}
-	lo, err := strconv.ParseUint(parts[0], 10, bits)
-	if err != nil {
-		return err
+	hi, err := strconv.ParseUint(high, 10, bits)
+	if err != nil || lo > hi {
+		return 0, 0, fmt.Errorf("invalid range")
 	}
-	if len(parts) == 2 {
-		hi, err := strconv.ParseUint(parts[1], 10, bits)
-		if err != nil || lo > hi {
-			return fmt.Errorf("invalid range")
-		}
-	}
-	return nil
+	return lo, hi, nil
 }
 
 // ConfigLines is deterministic so saved files and QR codes use the same options.

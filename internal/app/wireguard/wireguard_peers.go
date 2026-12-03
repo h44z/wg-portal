@@ -433,7 +433,11 @@ func (m Manager) DeletePeer(ctx context.Context, id domain.PeerIdentifier) error
 		return fmt.Errorf("unable to find interface %s: %w", peer.InterfaceIdentifier, err)
 	}
 
-	err = m.wg.GetController(*iface).DeletePeer(ctx, peer.InterfaceIdentifier, id)
+	controller := m.wg.GetController(*iface)
+	if controller == nil {
+		return fmt.Errorf("backend %s is disabled", iface.Backend)
+	}
+	err = controller.DeletePeer(ctx, peer.InterfaceIdentifier, id)
 	if err != nil {
 		return fmt.Errorf("wireguard failed to delete peer %s: %w", id, err)
 	}
@@ -517,13 +521,17 @@ func (m Manager) savePeers(ctx context.Context, peers ...*domain.Peer) error {
 		}
 
 		iface := interfaces[peer.InterfaceIdentifier]
+		controller := m.wg.GetController(iface)
+		if controller == nil {
+			return fmt.Errorf("backend %s is disabled", iface.Backend)
+		}
 
 		// Always save the peer to the backend, regardless of disabled/expired state
 		// The backend will handle the disabled state appropriately
 		err := m.db.SavePeer(ctx, peer.Identifier, func(p *domain.Peer) (*domain.Peer, error) {
 			peer.CopyCalculatedAttributes(p)
 
-			err := m.wg.GetController(iface).SavePeer(ctx, peer.InterfaceIdentifier, peer.Identifier,
+			err := controller.SavePeer(ctx, peer.InterfaceIdentifier, peer.Identifier,
 				func(pp *domain.PhysicalPeer) (*domain.PhysicalPeer, error) {
 					domain.MergeToPhysicalPeer(pp, peer)
 					return pp, nil

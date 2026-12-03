@@ -26,11 +26,7 @@ func awgKernelLink(name string) (netlink.Link, error) {
 }
 
 func awgTestReply(version uint8, attrs ...*nl.RtAttr) []byte {
-	data := []byte{0, version, 0, 0}
-	for _, attr := range attrs {
-		data = append(data, attr.Serialize()...)
-	}
-	return data
+	return append([]byte{0, version, 0, 0}, awgTestSerialize(attrs)...)
 }
 
 func awgTestAttrMap(t *testing.T, data []byte) map[uint16][]byte {
@@ -139,13 +135,11 @@ func TestAmneziaWGNativeDeviceVersionsAndMultipartDump(t *testing.T) {
 			require.Equal(t, int64(123), peer.ReceiveBytes)
 			require.Equal(t, int64(456), peer.TransmitBytes)
 			require.Equal(t, 25*time.Second, peer.PersistentKeepaliveInterval)
-			options, err := client.AmneziaWGOptions("awg0")
-			require.NoError(t, err)
 			header := "100"
 			if version >= 2 {
 				header = "100-200"
 			}
-			require.Equal(t, domain.AmneziaWGOptions{"H1": header, "Jc": "4"}, options)
+			require.Equal(t, domain.AmneziaWGOptions{"H1": header, "Jc": "4"}, device.AmneziaWG)
 		})
 	}
 }

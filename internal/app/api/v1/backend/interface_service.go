@@ -118,9 +118,6 @@ func (s InterfaceService) Update(ctx context.Context, id domain.InterfaceIdentif
 	iface.IsDynamic = existingInterface.IsDynamic
 	iface.DriverType = existingInterface.DriverType
 	iface.LdapAllowedUsers = existingInterface.LdapAllowedUsers
-	if iface.AmneziaWG == nil {
-		iface.AmneziaWG = existingInterface.AmneziaWG
-	}
 
 	updatedInterface, updatedPeers, err := s.interfaces.UpdateInterface(ctx, iface)
 	if err != nil {

@@ -72,9 +72,9 @@ func (o awgOption) encode(value string, version uint8) ([]byte, error) {
 	switch o.kind {
 	case awgOptionU16:
 		v, err := strconv.ParseUint(value, 10, 16)
-		return awgNumber(v, 2), err
+		return nl.Uint16Attr(uint16(v)), err
 	case awgOptionHeader:
-		lo, hi, err := awgRange(value, 32)
+		lo, hi, err := domain.ParseAmneziaWGRange(value, 32)
 		if err != nil {
 			return nil, err
 		}
@@ -83,11 +83,11 @@ func (o awgOption) encode(value string, version uint8) ([]byte, error) {
 			if lo != hi {
 				return nil, fmt.Errorf("header ranges require AmneziaWG v2 or newer")
 			}
-			return awgNumber(lo, 4), nil
+			return nl.Uint32Attr(uint32(lo)), nil
 		case 2:
 			return nl.ZeroTerminated(awgRangeString(lo, hi)), nil
 		default:
-			return awgNumber(lo|hi<<32, 8), nil
+			return nl.Uint64Attr(lo | hi<<32), nil
 		}
 	case awgOptionString:
 		return nl.ZeroTerminated(value), nil
@@ -95,8 +95,8 @@ func (o awgOption) encode(value string, version uint8) ([]byte, error) {
 		key, err := wgtypes.ParseKey(value)
 		return key[:], err
 	case awgOptionRange16:
-		lo, hi, err := awgRange(value, 16)
-		return awgNumber(lo|hi<<16, 4), err
+		lo, hi, err := domain.ParseAmneziaWGRange(value, 16)
+		return nl.Uint32Attr(uint32(lo | hi<<16)), err
 	case awgOptionBool:
 		if value == "1" || value == "on" {
 			return []byte{1}, nil
@@ -121,7 +121,7 @@ func (o awgOption) decode(data []byte, version uint8) (string, error) {
 			if err != nil {
 				return "", err
 			}
-			lo, hi, err := awgRange(value, 32)
+			lo, hi, err := domain.ParseAmneziaWGRange(value, 32)
 			return awgRangeString(lo, hi), err
 		default:
 			v, err := awgReadNumber(data, 8)
@@ -143,21 +143,6 @@ func (o awgOption) decode(data []byte, version uint8) (string, error) {
 		return "off", err
 	}
 	return "", fmt.Errorf("unknown AmneziaWG option kind")
-}
-
-func awgNumber(v uint64, size int) []byte {
-	b := make([]byte, size)
-	switch size {
-	case 1:
-		b[0] = byte(v)
-	case 2:
-		nl.NativeEndian().PutUint16(b, uint16(v))
-	case 4:
-		nl.NativeEndian().PutUint32(b, uint32(v))
-	case 8:
-		nl.NativeEndian().PutUint64(b, v)
-	}
-	return b
 }
 
 func awgReadNumber(b []byte, size int) (uint64, error) {
@@ -182,25 +167,6 @@ func awgString(data []byte) (string, error) {
 		return "", fmt.Errorf("invalid AmneziaWG string attribute")
 	}
 	return string(data[:len(data)-1]), nil
-}
-
-func awgRange(value string, bits int) (uint64, uint64, error) {
-	parts := strings.Split(value, "-")
-	if len(parts) > 2 {
-		return 0, 0, fmt.Errorf("invalid range")
-	}
-	lo, err := strconv.ParseUint(parts[0], 10, bits)
-	if err != nil {
-		return 0, 0, err
-	}
-	hi := lo
-	if len(parts) == 2 {
-		hi, err = strconv.ParseUint(parts[1], 10, bits)
-	}
-	if err != nil || lo > hi {
-		return 0, 0, fmt.Errorf("invalid range")
-	}
-	return lo, hi, nil
 }
 
 func awgRangeString(lo, hi uint64) string {

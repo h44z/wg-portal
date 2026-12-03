@@ -51,9 +51,6 @@ func amneziaWGFamily(lookup func(string) (*netlink.GenlFamily, error)) (*netlink
 	return family, nil
 }
 
-// Requests use their own short-lived sockets, which the netlink library closes.
-func (c *AmneziaWGClient) Close() error { return nil }
-
 func (c *AmneziaWGClient) kernelLink(name string) error {
 	link, err := c.linkByName(name)
 	if err != nil {
@@ -68,12 +65,12 @@ func (c *AmneziaWGClient) kernelLink(name string) error {
 	return nil
 }
 
-func (c *AmneziaWGClient) Devices() ([]*wgtypes.Device, error) {
+func (c *AmneziaWGClient) Devices() ([]WireGuardDevice, error) {
 	links, err := c.links()
 	if err != nil {
 		return nil, err
 	}
-	var devices []*wgtypes.Device
+	var devices []WireGuardDevice
 	for _, link := range links {
 		if link.Type() != "amneziawg" {
 			continue
@@ -90,38 +87,33 @@ func (c *AmneziaWGClient) Devices() ([]*wgtypes.Device, error) {
 	return devices, nil
 }
 
-func (c *AmneziaWGClient) Device(name string) (*wgtypes.Device, error) {
-	device, _, err := c.readDevice(name)
-	return device, err
-}
-
-func (c *AmneziaWGClient) AmneziaWGOptions(name string) (domain.AmneziaWGOptions, error) {
-	_, options, err := c.readDevice(name)
-	return options, err
-}
-
-func (c *AmneziaWGClient) readDevice(name string) (*wgtypes.Device, domain.AmneziaWGOptions, error) {
+func (c *AmneziaWGClient) Device(name string) (WireGuardDevice, error) {
 	if err := c.kernelLink(name); err != nil {
-		return nil, nil, err
+		return WireGuardDevice{}, err
 	}
 	messages, err := c.exchange(awgGetDevice, unix.NLM_F_DUMP, []*nl.RtAttr{nl.NewRtAttr(unix.WGDEVICE_A_IFNAME, nl.ZeroTerminated(name))})
 	if errors.Is(err, unix.ENODEV) || errors.Is(err, unix.ENOENT) {
-		return nil, nil, os.ErrNotExist
+		return WireGuardDevice{}, os.ErrNotExist
 	}
 	if err != nil {
-		return nil, nil, fmt.Errorf("AmneziaWG device read: %w", err)
+		return WireGuardDevice{}, fmt.Errorf("AmneziaWG device read: %w", err)
 	}
 	if len(messages) == 0 {
-		return nil, nil, os.ErrNotExist
+		return WireGuardDevice{}, os.ErrNotExist
 	}
 	device, options, err := parseAmneziaWGDevice(messages, c.version)
 	if err != nil {
-		return nil, nil, fmt.Errorf("invalid AmneziaWG device response: %w", err)
+		return WireGuardDevice{}, fmt.Errorf("invalid AmneziaWG device response: %w", err)
 	}
 	if device.Name != name {
-		return nil, nil, fmt.Errorf("unexpected AmneziaWG interface in response")
+		return WireGuardDevice{}, fmt.Errorf("unexpected AmneziaWG interface in response")
 	}
-	return device, options, nil
+	return WireGuardDevice{Device: device, AmneziaWG: options}, nil
+}
+
+func (c *AmneziaWGClient) ValidateOptions(options domain.AmneziaWGOptions) error {
+	_, err := encodeAmneziaWGOptions(options, c.version)
+	return err
 }
 
 func (c *AmneziaWGClient) ConfigureDevice(name string, cfg wgtypes.Config) error {

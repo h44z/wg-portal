@@ -422,12 +422,11 @@ func MergeToPhysicalInterface(pi *PhysicalInterface, i *Interface) {
 		}
 		pi.SetExtras(extras)
 	case ControllerTypeAmneziaWG:
-		extras := AmneziaWGInterfaceExtras{Options: AmneziaWGOptions{}}
-		if existing, ok := pi.GetExtras().(AmneziaWGInterfaceExtras); ok && existing.Options != nil {
-			extras.Options = maps.Clone(existing.Options)
-		}
-		maps.Copy(extras.Options, i.AmneziaWG)
-		pi.SetExtras(extras)
+		existing, _ := pi.GetExtras().(AmneziaWGInterfaceExtras)
+		options := make(AmneziaWGOptions, len(existing.Options))
+		maps.Copy(options, existing.Options)
+		maps.Copy(options, i.AmneziaWG)
+		pi.SetExtras(AmneziaWGInterfaceExtras{Options: options})
 	}
 }
 

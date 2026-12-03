@@ -35,13 +35,13 @@ func amneziaWGConfigBatches(name string, cfg wgtypes.Config, options domain.Amne
 		if *cfg.ListenPort < 0 || *cfg.ListenPort > 65535 {
 			return nil, fmt.Errorf("invalid AmneziaWG listen port")
 		}
-		attrs = append(attrs, nl.NewRtAttr(unix.WGDEVICE_A_LISTEN_PORT, awgNumber(uint64(*cfg.ListenPort), 2)))
+		attrs = append(attrs, nl.NewRtAttr(unix.WGDEVICE_A_LISTEN_PORT, nl.Uint16Attr(uint16(*cfg.ListenPort))))
 	}
 	if cfg.FirewallMark != nil {
-		attrs = append(attrs, nl.NewRtAttr(unix.WGDEVICE_A_FWMARK, awgNumber(uint64(uint32(*cfg.FirewallMark)), 4)))
+		attrs = append(attrs, nl.NewRtAttr(unix.WGDEVICE_A_FWMARK, nl.Uint32Attr(uint32(*cfg.FirewallMark))))
 	}
 	if cfg.ReplacePeers {
-		attrs = append(attrs, nl.NewRtAttr(unix.WGDEVICE_A_FLAGS, awgNumber(unix.WGDEVICE_F_REPLACE_PEERS, 4)))
+		attrs = append(attrs, nl.NewRtAttr(unix.WGDEVICE_A_FLAGS, nl.Uint32Attr(unix.WGDEVICE_F_REPLACE_PEERS)))
 	}
 	custom, err := encodeAmneziaWGOptions(options, version)
 	if err != nil {
@@ -103,7 +103,7 @@ func encodeAmneziaWGPeer(peer wgtypes.PeerConfig, ips []net.IPNet, first bool, v
 		flags |= unix.WGPEER_F_REPLACE_ALLOWEDIPS
 	}
 	if flags != 0 {
-		attr.AddRtAttr(unix.WGPEER_A_FLAGS, awgNumber(uint64(flags), 4))
+		attr.AddRtAttr(unix.WGPEER_A_FLAGS, nl.Uint32Attr(flags))
 	}
 	if first {
 		if peer.PresharedKey != nil {
@@ -121,18 +121,18 @@ func encodeAmneziaWGPeer(peer wgtypes.PeerConfig, ips []net.IPNet, first bool, v
 			if interval < 0 || interval > 65535*time.Second || interval%time.Second != 0 {
 				return nil, fmt.Errorf("invalid AmneziaWG keepalive interval")
 			}
-			value, size := uint64(interval/time.Second), 2
+			seconds := uint16(interval / time.Second)
+			value := nl.Uint16Attr(seconds)
 			if version >= 3 {
-				value |= value << 16
-				size = 4
+				value = nl.Uint32Attr(uint32(seconds) | uint32(seconds)<<16)
 			}
-			attr.AddRtAttr(unix.WGPEER_A_PERSISTENT_KEEPALIVE_INTERVAL, awgNumber(value, size))
+			attr.AddRtAttr(unix.WGPEER_A_PERSISTENT_KEEPALIVE_INTERVAL, value)
 		}
 	}
 	if len(ips) != 0 {
 		allowed := attr.AddRtAttr(unix.WGPEER_A_ALLOWEDIPS|unix.NLA_F_NESTED, nil)
 		for _, ip := range ips {
-			address, family, bits := ip.IP.To4(), uint64(unix.AF_INET), 32
+			address, family, bits := ip.IP.To4(), uint16(unix.AF_INET), 32
 			if address == nil {
 				address, family, bits = ip.IP.To16(), unix.AF_INET6, 128
 			}
@@ -141,7 +141,7 @@ func encodeAmneziaWGPeer(peer wgtypes.PeerConfig, ips []net.IPNet, first bool, v
 				return nil, fmt.Errorf("invalid AmneziaWG allowed IP")
 			}
 			entry := allowed.AddRtAttr(unix.NLA_F_NESTED, nil)
-			entry.AddRtAttr(unix.WGALLOWEDIP_A_FAMILY, awgNumber(family, 2))
+			entry.AddRtAttr(unix.WGALLOWEDIP_A_FAMILY, nl.Uint16Attr(family))
 			entry.AddRtAttr(unix.WGALLOWEDIP_A_IPADDR, address)
 			entry.AddRtAttr(unix.WGALLOWEDIP_A_CIDR_MASK, []byte{byte(ones)})
 		}
