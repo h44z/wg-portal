@@ -9,7 +9,7 @@ FROM --platform=${BUILDPLATFORM} node:lts-alpine AS frontend
 WORKDIR /build
 # Download dependencies
 COPY frontend/package.json frontend/package-lock.json ./
-RUN npm ci
+RUN npm ci --ignore-scripts
 # Set dist output directory
 ENV DIST_OUT_DIR="dist"
 # Copy the sources to the working directory
@@ -65,5 +65,13 @@ EXPOSE 8888/tcp
 EXPOSE 51820/udp
 # the database and config file can be mounted from the host
 VOLUME [ "/app/data", "/app/config" ]
+# /health on the statistics listener (statistics.listening_address, default :8787)
+# returns 503 when the database or the cluster sync is down.
+ENV HEALTHCHECK_URL="http://127.0.0.1:8787/health"
+HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
+    CMD wget -q -T 4 -O /dev/null "$HEALTHCHECK_URL" || exit 1
+# Root is required: configures WireGuard interfaces over netlink and runs the
+# PostUp/PreDown bash hooks that call iptables/ip6tables and resolvconf.
+USER root
 # Command to run the executable
 ENTRYPOINT [ "/app/wg-portal-2" ]
