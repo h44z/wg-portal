@@ -171,9 +171,30 @@ func Start(ctx context.Context, bus EventBus, fc cfgpkg.FanoutConfig, wireGuardM
 		s.Topics = newTopics
 	}
 
+	client, err := createHTTPClient(s)
+	if err != nil {
+		// Fail closed: no fan-out at all rather than fan-out with weaker TLS.
+		slog.Error("[FANOUT] invalid TLS configuration, fan-out disabled", "err", err)
+		if metricsServer != nil {
+			metricsServer.SetSyncStatus(false, "fanout disabled: "+err.Error())
+		}
+		return
+	}
+	if s.TLSSkipVerify {
+		slog.Warn("[FANOUT] tls_skip_verify is enabled: peer certificates are NOT verified " +
+			"and the auth header can be sent to any server that answers")
+	}
+	if s.AuthHeader != "" && s.AuthValue != "" {
+		var dropped []string
+		s.Peers, dropped = httpsOnlyPeers(s.Peers)
+		if len(dropped) > 0 {
+			slog.Error("[FANOUT] auth header is configured, skipping peers without https URL", "peers", dropped)
+		}
+	}
+
 	f := &fanout{
 		cfg:           s,
-		client:        createHTTPClient(s),
+		client:        client,
 		debounce:      newDebouncer(s.Debounce),
 		metricsServer: metricsServer,
 		wgm:           wireGuardManager,
@@ -232,48 +253,66 @@ func Start(ctx context.Context, bus EventBus, fc cfgpkg.FanoutConfig, wireGuardM
 	)
 }
 
-func createHTTPClient(s settings) *http.Client {
-	transport := &http.Transport{}
+// createHTTPClient builds the client that carries the cluster auth header to the
+// other portals. It fails closed: a configured CA or client certificate that
+// cannot be loaded is an error, never a silent fallback to weaker settings.
+func createHTTPClient(s settings) (*http.Client, error) {
+	tlsConfig := &tls.Config{
+		MinVersion: tls.VersionTLS12,
+		// Explicit opt-out only; Start logs a warning whenever it is enabled.
+		InsecureSkipVerify: s.TLSSkipVerify, //nolint:gosec
+	}
 
-	if s.TLSSkipVerify || s.TLSCACertFile != "" || s.TLSClientCertFile != "" {
-		tlsConfig := &tls.Config{
-			InsecureSkipVerify: s.TLSSkipVerify,
+	if s.TLSCACertFile != "" {
+		caCert, err := os.ReadFile(s.TLSCACertFile)
+		if err != nil {
+			return nil, fmt.Errorf("read tls_ca_cert_file %q: %w", s.TLSCACertFile, err)
 		}
-
-		if s.TLSCACertFile != "" {
-			caCert, err := os.ReadFile(s.TLSCACertFile)
-			if err != nil {
-				slog.Warn("[FANOUT] failed to read CA certificate", "file", s.TLSCACertFile, "err", err)
-			} else {
-				caCertPool := x509.NewCertPool()
-				if caCertPool.AppendCertsFromPEM(caCert) {
-					tlsConfig.RootCAs = caCertPool
-					slog.Debug("[FANOUT] loaded CA certificate", "file", s.TLSCACertFile)
-				} else {
-					slog.Warn("[FANOUT] failed to parse CA certificate", "file", s.TLSCACertFile)
-				}
-			}
+		caCertPool := x509.NewCertPool()
+		if !caCertPool.AppendCertsFromPEM(caCert) {
+			return nil, fmt.Errorf("tls_ca_cert_file %q contains no PEM certificate", s.TLSCACertFile)
 		}
+		// Only the pinned CA is trusted, the system roots are not consulted.
+		tlsConfig.RootCAs = caCertPool
+		slog.Info("[FANOUT] peer certificates are verified against the pinned CA", "file", s.TLSCACertFile)
+	}
 
-		if s.TLSClientCertFile != "" && s.TLSClientKeyFile != "" {
-			cert, err := tls.LoadX509KeyPair(s.TLSClientCertFile, s.TLSClientKeyFile)
-			if err != nil {
-				slog.Warn("[FANOUT] failed to load client certificate",
-					"cert", s.TLSClientCertFile, "key", s.TLSClientKeyFile, "err", err)
-			} else {
-				tlsConfig.Certificates = []tls.Certificate{cert}
-				slog.Debug("[FANOUT] loaded client certificate",
-					"cert", s.TLSClientCertFile, "key", s.TLSClientKeyFile)
-			}
+	if s.TLSClientCertFile != "" || s.TLSClientKeyFile != "" {
+		if s.TLSClientCertFile == "" || s.TLSClientKeyFile == "" {
+			return nil, fmt.Errorf("tls_client_cert_file and tls_client_key_file must be set together")
 		}
-
-		transport.TLSClientConfig = tlsConfig
+		cert, err := tls.LoadX509KeyPair(s.TLSClientCertFile, s.TLSClientKeyFile)
+		if err != nil {
+			return nil, fmt.Errorf("load client certificate %q / %q: %w", s.TLSClientCertFile, s.TLSClientKeyFile, err)
+		}
+		tlsConfig.Certificates = []tls.Certificate{cert}
+		slog.Debug("[FANOUT] loaded client certificate",
+			"cert", s.TLSClientCertFile, "key", s.TLSClientKeyFile)
 	}
 
 	return &http.Client{
 		Timeout:   s.Timeout,
-		Transport: transport,
+		Transport: &http.Transport{TLSClientConfig: tlsConfig},
+		// Never follow redirects: a redirect could move the auth header to
+		// another scheme or host. A 3xx is returned and counted as a failure.
+		CheckRedirect: func(*http.Request, []*http.Request) error {
+			return http.ErrUseLastResponse
+		},
+	}, nil
+}
+
+// httpsOnlyPeers splits peer base URLs into https ones and the rest. The auth
+// header must never travel over plain HTTP.
+func httpsOnlyPeers(peers []string) (kept, dropped []string) {
+	for _, p := range peers {
+		u, err := url.Parse(strings.TrimSpace(p))
+		if err != nil || !strings.EqualFold(u.Scheme, "https") || u.Host == "" {
+			dropped = append(dropped, p)
+			continue
+		}
+		kept = append(kept, p)
 	}
+	return kept, dropped
 }
 
 type hostRetryState struct {

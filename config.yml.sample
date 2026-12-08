@@ -140,6 +140,6 @@ fanout:
   
   # TLS/SSL configuration (only needed for HTTPS URLs or external communication)
   tls_skip_verify: false  # Set to true to skip SSL certificate verification (NOT recommended for production)
-  tls_ca_cert_file: ""  # Path to CA certificate file for custom CA (optional)
+  tls_ca_cert_file: ""  # PEM with the only CA(s) trusted for peers (pins the CA, system roots are not used); fan-out is disabled if it cannot be loaded
   tls_client_cert_file: ""  # Path to client certificate file for mutual TLS authentication (optional)
   tls_client_key_file: ""  # Path to client private key file for mutual TLS authentication (optional)

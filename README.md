@@ -97,8 +97,12 @@ The **Fanout module** enables synchronization across multiple WireGuard Portal i
 | `debounce` | duration | `300ms` | Time to wait before batching events |
 | `origin` | string | `wg-portal` | Optional identifier for event origin |
 | `kick_on_start` | boolean | `true` | Remove stale entries on startup |
-| `tls_skip_verify` | boolean | `false` | Skip TLS verification for peer URLs (NOT for production!) |
+| `tls_skip_verify` | boolean | `false` | Skip TLS verification for peer URLs (NOT for production!). Logged as a warning when enabled |
+| `tls_ca_cert_file` | string | - | PEM file with the only CA(s) trusted for peer URLs (pins the CA; system roots are not used). Fan-out is disabled if it cannot be loaded |
+| `tls_client_cert_file` / `tls_client_key_file` | string | - | Client certificate for mutual TLS; both must be set. Fan-out is disabled if they cannot be loaded |
 | `topics` | array | all | Event topics to synchronize |
+
+When `auth_header`/`auth_value` are set, peers without an `https://` URL are skipped, redirects are never followed and TLS 1.2 is the minimum, so the credential is only sent to a verified server.
 
 #### Configuration Example
 
@@ -140,7 +144,8 @@ core:
       - "peer.delete"      # Peer deleted
       - "interface.save"   # Interface configuration changed
       - "interface.updated"# Interface state changed
-    tls_skip_verify: true
+    tls_skip_verify: false
+    tls_ca_cert_file: /app/config/fanout-ca.pem  # optional: trust only this CA
 
 advanced:
   config_storage_path: /etc/wireguard/
