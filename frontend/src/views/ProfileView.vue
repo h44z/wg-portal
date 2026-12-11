@@ -171,7 +171,9 @@ onMounted(async () => {
           <td v-if="profile.hasStatistics" >
             <span class="text-center" >{{ humanFileSize(profile.Statistics(peer.Identifier).BytesReceived) }} / {{ humanFileSize(profile.Statistics(peer.Identifier).BytesTransmitted) }}</span>
           </td>
-          <td>{{ peer.InterfaceIdentifier }}</td>
+          <td :title="peer.InterfaceIdentifier">
+            {{ friendlyInterfaceName(peer.InterfaceIdentifier, profile.interfaces.find(iface => iface.Identifier === peer.InterfaceIdentifier)?.DisplayName) }}
+          </td>
           <td class="text-center">
             <a href="#" :title="$t('profile.button-show-peer')" @click.prevent="viewedPeerId = peer.Identifier"><i
                 class="fas fa-eye me-2"></i></a>
