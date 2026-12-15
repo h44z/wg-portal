@@ -1,0 +1,683 @@
+{
+  "languages": {
+    "pl": "Polski"
+  },
+  "general": {
+    "pagination": {
+      "size": "Liczba elementów",
+      "all": "Wszystkie (wolniej)"
+    },
+    "search": {
+      "placeholder": "Szukaj...",
+      "button": "Szukaj"
+    },
+    "select-all": "Zaznacz wszystkie",
+    "yes": "Tak",
+    "no": "Nie",
+    "cancel": "Anuluj",
+    "close": "Zamknij",
+    "save": "Zapisz",
+    "delete": "Usuń"
+  },
+  "login": {
+    "headline": "Zaloguj się",
+    "username": {
+      "label": "Nazwa użytkownika",
+      "placeholder": "Wpisz nazwę użytkownika"
+    },
+    "password": {
+      "label": "Hasło",
+      "placeholder": "Wpisz hasło"
+    },
+    "button": "Zaloguj",
+    "button-webauthn": "Użyj klucza dostępu"
+  },
+  "default-password": {
+    "banner-title": "Ostrzeżenie: używane jest hasło domyślne",
+    "banner-message": "Konto administratora nadal ma hasło domyślne. Dopóki hasło nie zostanie zmienione, żadne inne działania nie są możliwe.",
+    "modal-title": "Zmiana domyślnego hasła administratora",
+    "modal-warning-heading": "Używane jest hasło domyślne",
+    "modal-warning-text": "Konto administratora ma obecnie hasło domyślne. Aby chronić instalację przed nieuprawnionym dostępem, musisz teraz zmienić hasło.",
+    "modal-warning-note": "Uwaga: dopóki hasło nie zostanie zmienione, żadne inne działania nie są możliwe.",
+    "current-label": "Obecne hasło",
+    "new-label": "Nowe hasło",
+    "confirm-label": "Powtórz nowe hasło",
+    "weak-label": "Hasło jest za krótkie.",
+    "mismatch-label": "Hasła nie są zgodne.",
+    "same-label": "Nowe hasło musi się różnić od obecnego.",
+    "change-button-text": "Zmień hasło",
+    "success-title": "Hasło zmienione!",
+    "success-text": "Hasło zostało zmienione. Wszystkie działania są już dostępne."
+  },
+  "peer-config-download": {
+    "headline": "Pobieranie konfiguracji VPN",
+    "in-progress": "Pobieranie konfiguracji WireGuard rozpocznie się automatycznie. Proszę czekać...",
+    "success-title": "Konfiguracja pobrana",
+    "success-message": "Konfiguracja WireGuard została pobrana.",
+    "error-title": "Pobieranie nie powiodło się",
+    "error-message": "Nie udało się pobrać konfiguracji WireGuard.",
+    "manual-hint": "Jeśli pobieranie nie rozpoczęło się automatycznie, użyj przycisku poniżej.",
+    "button-retry": "Pobierz konfigurację",
+    "button-home": "Przejdź do strony głównej"
+  },
+  "menu": {
+    "home": "Strona główna",
+    "interfaces": "Interfejsy",
+    "users": "Użytkownicy",
+    "lang": "Zmień język",
+    "profile": "Mój profil",
+    "settings": "Ustawienia",
+    "audit": "Dziennik zdarzeń",
+    "login": "Zaloguj",
+    "logout": "Wyloguj",
+    "keygen": "Generator kluczy",
+    "calculator": "Kalkulator IP"
+  },
+  "home": {
+    "headline": "Portal VPN WireGuard®",
+    "info-headline": "Więcej informacji",
+    "abstract": "WireGuard® to niezwykle prosty, a przy tym szybki i nowoczesny VPN, wykorzystujący najnowocześniejszą kryptografię. Ma być szybszy, prostszy, lżejszy i bardziej użyteczny niż IPsec, bez związanych z nim komplikacji. Ma też działać znacznie wydajniej niż OpenVPN.",
+    "installation": {
+      "box-header": "Instalacja WireGuard",
+      "headline": "Instalacja",
+      "content": "Instrukcje instalacji oprogramowania klienckiego znajdziesz na oficjalnej stronie WireGuard.",
+      "button": "Otwórz instrukcje"
+    },
+    "about-wg": {
+      "box-header": "O WireGuard",
+      "headline": "Informacje",
+      "content": "WireGuard® to niezwykle prosty, a przy tym szybki i nowoczesny VPN, wykorzystujący najnowocześniejszą kryptografię.",
+      "button": "Więcej"
+    },
+    "about-portal": {
+      "box-header": "O WireGuard Portal",
+      "headline": "WireGuard Portal",
+      "content": "WireGuard Portal to prosty portal WWW do konfiguracji WireGuard.",
+      "button": "Więcej"
+    },
+    "profiles": {
+      "headline": "Profile VPN",
+      "abstract": "Swoje osobiste konfiguracje VPN możesz przeglądać i pobierać w profilu użytkownika.",
+      "content": "Aby zobaczyć wszystkie skonfigurowane profile, kliknij przycisk poniżej.",
+      "button": "Otwórz mój profil"
+    },
+    "admin": {
+      "headline": "Panel administracyjny",
+      "abstract": "W panelu administracyjnym możesz zarządzać peerami WireGuard i interfejsem serwera, a także użytkownikami, którzy mogą logować się do WireGuard Portal.",
+      "content": "",
+      "button-admin": "Administracja serwerem",
+      "button-user": "Administracja użytkownikami"
+    }
+  },
+  "interfaces": {
+    "headline": "Administracja interfejsami",
+    "headline-peers": "Bieżące peery VPN",
+    "headline-endpoints": "Bieżące endpointy",
+    "no-interface": {
+      "default-selection": "Brak dostępnych interfejsów",
+      "headline": "Nie znaleziono interfejsów...",
+      "abstract": "Kliknij przycisk plus powyżej, aby utworzyć nowy interfejs WireGuard."
+    },
+    "no-peer": {
+      "headline": "Brak peerów",
+      "abstract": "Wybrany interfejs WireGuard nie ma obecnie żadnych peerów."
+    },
+    "table-heading": {
+      "name": "Nazwa",
+      "user": "Użytkownik",
+      "ip": "Adresy IP",
+      "endpoint": "Endpoint",
+      "status": "Status"
+    },
+    "interface": {
+      "headline": "Status interfejsu",
+      "backend": "Backend",
+      "unknown-backend": "Nieznany",
+      "wrong-backend": "Nieprawidłowy backend, używany jest lokalny backend WireGuard!",
+      "key": "Klucz publiczny",
+      "endpoint": "Publiczny endpoint",
+      "port": "Port nasłuchu",
+      "peers": "Aktywne peery",
+      "total-peers": "Wszystkie peery",
+      "endpoints": "Aktywne endpointy",
+      "total-endpoints": "Wszystkie endpointy",
+      "ip": "Adres IP",
+      "default-allowed-ip": "Domyślne dozwolone adresy IP",
+      "dns": "Serwery DNS",
+      "mtu": "MTU",
+      "default-keep-alive": "Domyślny interwał keepalive",
+      "default-dns": "Domyślne serwery DNS",
+      "button-show-config": "Pokaż konfigurację",
+      "button-download-config": "Pobierz konfigurację",
+      "button-store-config": "Zapisz konfigurację dla wg-quick",
+      "button-edit": "Edytuj interfejs"
+    },
+    "button-add-interface": "Dodaj interfejs",
+    "button-add-peer": "Dodaj peera",
+    "button-add-peers": "Dodaj wiele peerów",
+    "button-show-peer": "Pokaż peera",
+    "button-edit-peer": "Edytuj peera",
+    "button-bulk-delete": "Usuń zaznaczone peery",
+    "button-bulk-enable": "Włącz zaznaczone peery",
+    "button-bulk-disable": "Wyłącz zaznaczone peery",
+    "confirm-bulk-delete": "Czy na pewno chcesz usunąć peery ({count})?",
+    "confirm-bulk-disable": "Czy na pewno chcesz wyłączyć peery ({count})?",
+    "peer-disabled": "Peer jest wyłączony, powód:",
+    "peer-expiring": "Peer wygasa",
+    "peer-connected": "Połączony",
+    "peer-not-connected": "Niepołączony",
+    "peer-handshake": "Ostatni handshake:",
+    "peer-dynamic": "Peer dynamiczny",
+    "peer-dynamic-no-edit": "Ten peer został utworzony dynamicznie i nie można go edytować ani usunąć."
+  },
+  "users": {
+    "headline": "Administracja użytkownikami",
+    "table-heading": {
+      "id": "ID",
+      "email": "E-mail",
+      "firstname": "Imię",
+      "lastname": "Nazwisko",
+      "sources": "Źródła",
+      "peers": "Peery",
+      "admin": "Administrator"
+    },
+    "no-user": {
+      "headline": "Brak użytkowników",
+      "abstract": "W WireGuard Portal nie ma obecnie zarejestrowanych użytkowników."
+    },
+    "button-add-user": "Dodaj użytkownika",
+    "button-show-user": "Pokaż użytkownika",
+    "button-edit-user": "Edytuj użytkownika",
+    "button-bulk-delete": "Usuń zaznaczonych użytkowników",
+    "button-bulk-enable": "Włącz zaznaczonych użytkowników",
+    "button-bulk-disable": "Wyłącz zaznaczonych użytkowników",
+    "button-bulk-lock": "Zablokuj zaznaczonych użytkowników",
+    "button-bulk-unlock": "Odblokuj zaznaczonych użytkowników",
+    "confirm-bulk-delete": "Czy na pewno chcesz usunąć użytkowników ({count})?",
+    "confirm-bulk-disable": "Czy na pewno chcesz wyłączyć użytkowników ({count})?",
+    "confirm-bulk-lock": "Czy na pewno chcesz zablokować użytkowników ({count})?",
+    "user-disabled": "Użytkownik jest wyłączony, powód:",
+    "user-locked": "Konto jest zablokowane, powód:",
+    "admin": "Użytkownik ma uprawnienia administratora",
+    "no-admin": "Użytkownik nie ma uprawnień administratora"
+  },
+  "profile": {
+    "headline": "Moje peery VPN",
+    "table-heading": {
+      "name": "Nazwa",
+      "ip": "Adresy IP",
+      "stats": "Status",
+      "interface": "Interfejs serwera"
+    },
+    "no-peer": {
+      "headline": "Brak peerów",
+      "abstract": "Z Twoim profilem użytkownika nie jest obecnie powiązany żaden peer."
+    },
+    "peer-connected": "Połączony",
+    "button-add-peer": "Dodaj peera",
+    "button-show-peer": "Pokaż peera",
+    "button-edit-peer": "Edytuj peera"
+  },
+  "settings": {
+    "headline": "Ustawienia",
+    "abstract": "Tutaj możesz zmienić swoje ustawienia.",
+    "api": {
+      "headline": "Ustawienia API",
+      "abstract": "Tutaj możesz skonfigurować dostęp do API REST.",
+      "active-description": "API jest obecnie aktywne dla Twojego konta. Wszystkie żądania API są uwierzytelniane metodą Basic Auth. Do uwierzytelniania użyj poniższych danych.",
+      "inactive-description": "API jest obecnie nieaktywne. Kliknij przycisk poniżej, aby je włączyć.",
+      "user-label": "Użytkownik API:",
+      "user-placeholder": "Użytkownik API",
+      "token-label": "Hasło API:",
+      "token-placeholder": "Token API",
+      "token-created-label": "Dostęp do API przyznano: ",
+      "button-disable-title": "Wyłącz API, obecny token przestanie działać.",
+      "button-disable-text": "Wyłącz API",
+      "button-enable-title": "Włącz API, zostanie wygenerowany nowy token.",
+      "button-enable-text": "Włącz API",
+      "api-link": "Dokumentacja API"
+    },
+    "webauthn": {
+      "headline": "Klucze dostępu",
+      "abstract": "Klucze dostępu (passkeys) to nowoczesny sposób logowania bez haseł. Są bezpiecznie przechowywane w przeglądarce i mogą służyć do logowania do WireGuard Portal.",
+      "active-description": "Dla Twojego konta jest aktywny co najmniej jeden klucz dostępu.",
+      "inactive-description": "Twoje konto nie ma zarejestrowanych kluczy dostępu. Kliknij przycisk poniżej, aby zarejestrować nowy klucz.",
+      "table": {
+        "name": "Nazwa",
+        "created": "Utworzono",
+        "actions": ""
+      },
+      "credentials-list": "Zarejestrowane klucze dostępu",
+      "modal-delete": {
+        "headline": "Usuń klucz dostępu",
+        "abstract": "Czy na pewno chcesz usunąć ten klucz dostępu? Nie będzie już można się nim zalogować.",
+        "created": "Utworzono:",
+        "button-delete": "Usuń",
+        "button-cancel": "Anuluj"
+      },
+      "button-rename-title": "Zmień nazwę",
+      "button-rename-text": "Zmień nazwę klucza dostępu.",
+      "button-save-title": "Zapisz",
+      "button-save-text": "Zapisz nową nazwę klucza dostępu.",
+      "button-cancel-title": "Anuluj",
+      "button-cancel-text": "Anuluj zmianę nazwy klucza dostępu.",
+      "button-delete-title": "Usuń",
+      "button-delete-text": "Usuń klucz dostępu. Nie będzie już można się nim zalogować.",
+      "button-register-title": "Zarejestruj klucz dostępu",
+      "button-register-text": "Zarejestruj nowy klucz dostępu, aby zabezpieczyć swoje konto."
+    },
+    "password": {
+      "headline": "Hasło",
+      "abstract": "Tutaj możesz zmienić swoje hasło.",
+      "current-label": "Obecne hasło",
+      "new-label": "Nowe hasło",
+      "new-confirm-label": "Powtórz nowe hasło",
+      "change-button-text": "Zmień hasło",
+      "invalid-confirm-label": "Hasła nie są zgodne",
+      "weak-label": "Hasło jest za słabe"
+    }
+  },
+  "audit": {
+    "headline": "Dziennik zdarzeń",
+    "abstract": "Tutaj znajdziesz dziennik wszystkich działań wykonanych w WireGuard Portal.",
+    "no-entries": {
+      "headline": "Brak wpisów",
+      "abstract": "Dziennik zdarzeń jest obecnie pusty."
+    },
+    "entries-headline": "Wpisy dziennika",
+    "table-heading": {
+      "id": "#",
+      "time": "Czas",
+      "user": "Użytkownik",
+      "severity": "Poziom",
+      "origin": "Źródło",
+      "message": "Komunikat"
+    }
+  },
+  "keygen": {
+    "headline": "Generator kluczy WireGuard",
+    "abstract": "Wygeneruj nowe klucze WireGuard. Klucze są tworzone lokalnie w Twojej przeglądarce i nigdy nie są wysyłane na serwer.",
+    "headline-keypair": "Nowa para kluczy",
+    "headline-preshared-key": "Nowy klucz współdzielony (preshared key)",
+    "button-generate": "Generuj",
+    "private-key": {
+      "label": "Klucz prywatny",
+      "placeholder": "Klucz prywatny"
+    },
+    "public-key": {
+      "label": "Klucz publiczny",
+      "placeholder": "Klucz publiczny"
+    },
+    "preshared-key": {
+      "label": "Klucz współdzielony",
+      "placeholder": "Klucz współdzielony (preshared key)"
+    }
+  },
+  "calculator": {
+    "headline": "Kalkulator IP WireGuard",
+    "abstract": "Wygeneruj listę dozwolonych adresów IP (Allowed IPs) dla WireGuard. Podsieci są wyliczane lokalnie w Twojej przeglądarce i nigdy nie są wysyłane na serwer.",
+    "headline-allowed-ip": "Nowe dozwolone adresy IP",
+    "button-exclude-private": "Wyklucz prywatne zakresy IP",
+    "allowed-ip": {
+      "label": "Dozwolone adresy IP",
+      "placeholder": "0.0.0.0/0, ::/0",
+      "empty": "Wartość nie może być pusta"
+    },
+    "dissallowed-ip": {
+      "label": "Wykluczone adresy IP",
+      "placeholder": "10.0.0.0/8, 192.168.0.0/16",
+      "invalid": "Nieprawidłowy adres: {addr}"
+    },
+    "new-allowed-ip": {
+      "label": "Dozwolone adresy IP",
+      "placeholder": ""
+    }
+  },
+  "modals": {
+    "user-view": {
+      "headline": "Konto użytkownika:",
+      "tab-user": "Informacje",
+      "tab-peers": "Peery",
+      "headline-info": "Informacje o użytkowniku:",
+      "headline-notes": "Notatki:",
+      "email": "E-mail",
+      "firstname": "Imię",
+      "lastname": "Nazwisko",
+      "phone": "Numer telefonu",
+      "department": "Dział",
+      "api-enabled": "Dostęp do API",
+      "disabled": "Konto wyłączone",
+      "locked": "Konto zablokowane",
+      "no-peers": "Użytkownik nie ma powiązanych peerów.",
+      "peers": {
+        "name": "Nazwa",
+        "interface": "Interfejs",
+        "ip": "Adresy IP"
+      }
+    },
+    "user-edit": {
+      "headline-edit": "Edycja użytkownika:",
+      "headline-new": "Nowy użytkownik",
+      "header-general": "Ogólne",
+      "header-personal": "Informacje o użytkowniku",
+      "header-notes": "Notatki",
+      "header-state": "Stan",
+      "identifier": {
+        "label": "Identyfikator",
+        "placeholder": "Unikalny identyfikator użytkownika"
+      },
+      "source": {
+        "label": "Źródło",
+        "placeholder": "Źródło użytkownika"
+      },
+      "password": {
+        "label": "Hasło",
+        "placeholder": "Bardzo tajne hasło",
+        "description": "Pozostaw to pole puste, aby zachować obecne hasło.",
+        "too-weak": "Hasło jest za słabe. Użyj silniejszego hasła."
+      },
+      "email": {
+        "label": "E-mail",
+        "placeholder": "Adres e-mail"
+      },
+      "phone": {
+        "label": "Telefon",
+        "placeholder": "Numer telefonu"
+      },
+      "department": {
+        "label": "Dział",
+        "placeholder": "Dział"
+      },
+      "firstname": {
+        "label": "Imię",
+        "placeholder": "Imię"
+      },
+      "lastname": {
+        "label": "Nazwisko",
+        "placeholder": "Nazwisko"
+      },
+      "notes": {
+        "label": "Notatki",
+        "placeholder": ""
+      },
+      "disabled": {
+        "label": "Wyłączony (brak połączenia WireGuard i brak możliwości logowania)"
+      },
+      "locked": {
+        "label": "Zablokowany (brak możliwości logowania, połączenia WireGuard nadal działają)"
+      },
+      "admin": {
+        "label": "Administrator"
+      },
+      "persist-local-changes": {
+        "label": "Zachowaj zmiany lokalne"
+      },
+      "sync-warning": "Aby zmodyfikować tego synchronizowanego użytkownika, włącz zachowywanie zmian lokalnych. W przeciwnym razie zmiany zostaną nadpisane podczas następnej synchronizacji.",
+      "confirm-delete": "Czy na pewno chcesz usunąć użytkownika '{id}'?"
+    },
+    "interface-view": {
+      "headline": "Konfiguracja interfejsu:"
+    },
+    "interface-edit": {
+      "headline-edit": "Edycja interfejsu:",
+      "headline-new": "Nowy interfejs",
+      "tab-interface": "Interfejs",
+      "tab-peerdef": "Domyślne ustawienia peerów",
+      "header-general": "Ogólne",
+      "header-network": "Sieć",
+      "header-crypto": "Kryptografia",
+      "header-hooks": "Skrypty interfejsu (hooks)",
+      "header-peer-hooks": "Skrypty (hooks)",
+      "header-state": "Stan",
+      "identifier": {
+        "label": "Identyfikator",
+        "placeholder": "Unikalny identyfikator interfejsu"
+      },
+      "mode": {
+        "label": "Tryb interfejsu",
+        "server": "Tryb serwera",
+        "client": "Tryb klienta",
+        "any": "Nieznany tryb"
+      },
+      "backend": {
+        "label": "Backend interfejsu",
+        "invalid-label": "Pierwotny backend nie jest już dostępny, używany jest lokalny backend WireGuard!",
+        "local": "Lokalny backend WireGuard"
+      },
+      "display-name": {
+        "label": "Nazwa wyświetlana",
+        "placeholder": "Opisowa nazwa interfejsu"
+      },
+      "private-key": {
+        "label": "Klucz prywatny",
+        "placeholder": "Klucz prywatny"
+      },
+      "public-key": {
+        "label": "Klucz publiczny",
+        "placeholder": "Klucz publiczny"
+      },
+      "ip": {
+        "label": "Adresy IP",
+        "placeholder": "Adresy IP (w formacie CIDR)"
+      },
+      "listen-port": {
+        "label": "Port nasłuchu",
+        "placeholder": "Port, na którym nasłuchuje interfejs"
+      },
+      "dns": {
+        "label": "Serwer DNS",
+        "placeholder": "Serwery DNS, które mają być używane"
+      },
+      "dns-search": {
+        "label": "Domeny wyszukiwania DNS",
+        "placeholder": "Sufiksy wyszukiwania DNS"
+      },
+      "mtu": {
+        "label": "MTU",
+        "placeholder": "MTU interfejsu (0 = wartość domyślna)"
+      },
+      "firewall-mark": {
+        "label": "Znacznik zapory (fwmark)",
+        "placeholder": "Znacznik zapory nadawany ruchowi wychodzącemu (0 = automatycznie)"
+      },
+      "routing-table": {
+        "label": "Tablica routingu",
+        "placeholder": "ID tablicy routingu",
+        "description": "Przypadki szczególne: off = nie zarządzaj trasami, 0 = automatycznie"
+      },
+      "pre-up": {
+        "label": "Pre-Up",
+        "placeholder": "Jedno lub więcej poleceń bash oddzielonych średnikiem ;"
+      },
+      "post-up": {
+        "label": "Post-Up",
+        "placeholder": "Jedno lub więcej poleceń bash oddzielonych średnikiem ;"
+      },
+      "pre-down": {
+        "label": "Pre-Down",
+        "placeholder": "Jedno lub więcej poleceń bash oddzielonych średnikiem ;"
+      },
+      "post-down": {
+        "label": "Post-Down",
+        "placeholder": "Jedno lub więcej poleceń bash oddzielonych średnikiem ;"
+      },
+      "disabled": {
+        "label": "Interfejs wyłączony"
+      },
+      "create-default-peer": {
+        "label": "Twórz domyślnego peera dla nowych użytkowników"
+      },
+      "save-config": {
+        "label": "Automatycznie zapisuj konfigurację wg-quick"
+      },
+      "defaults": {
+        "endpoint": {
+          "label": "Adres endpointu",
+          "placeholder": "Adres endpointu",
+          "description": "Adres endpointu, z którym będą się łączyć peery (np. wg.example.com lub wg.example.com:51820)."
+        },
+        "networks": {
+          "label": "Sieci IP",
+          "placeholder": "Adresy sieci",
+          "description": "Peery będą otrzymywać adresy IP z tych podsieci."
+        },
+        "allowed-ip": {
+          "label": "Dozwolone adresy IP",
+          "placeholder": "Domyślne dozwolone adresy IP"
+        },
+        "mtu": {
+          "label": "MTU",
+          "placeholder": "MTU klienta (0 = wartość domyślna)"
+        },
+        "keep-alive": {
+          "label": "Interwał keepalive",
+          "placeholder": "Persistent Keepalive (0 = wartość domyślna)"
+        }
+      },
+      "button-apply-defaults": "Zastosuj ustawienia domyślne peerów",
+      "button-create-default-peers": "Utwórz domyślne peery",
+      "confirm-delete": "Czy na pewno chcesz usunąć interfejs '{id}'?"
+    },
+    "peer-view": {
+      "headline-peer": "Peer:",
+      "headline-endpoint": "Endpoint:",
+      "section-info": "Informacje o peerze",
+      "section-status": "Bieżący status",
+      "section-config": "Konfiguracja",
+      "identifier": "Identyfikator",
+      "ip": "Adresy IP",
+      "allowed-ip": "Dozwolone adresy IP",
+      "extra-allowed-ip": "Dozwolone adresy IP po stronie serwera",
+      "user": "Powiązany użytkownik",
+      "notes": "Notatki",
+      "expiry-status": "Wygasa",
+      "disabled-status": "Wyłączony od",
+      "traffic": "Ruch",
+      "connection-status": "Statystyki połączenia",
+      "upload": "Wysłane bajty (z serwera do peera)",
+      "download": "Pobrane bajty (z peera do serwera)",
+      "pingable": "Odpowiada na ping",
+      "handshake": "Ostatni handshake",
+      "connected-since": "Połączony od",
+      "endpoint": "Endpoint",
+      "endpoint-key": "Klucz publiczny endpointu",
+      "keepalive": "Persistent Keepalive",
+      "button-download": "Pobierz konfigurację",
+      "button-email": "Wyślij konfigurację e-mailem",
+      "style-label": "Format konfiguracji"
+    },
+    "peer-edit": {
+      "headline-edit-peer": "Edycja peera:",
+      "headline-edit-endpoint": "Edycja endpointu:",
+      "headline-new-peer": "Utwórz peera",
+      "headline-new-endpoint": "Utwórz endpoint",
+      "header-general": "Ogólne",
+      "header-network": "Sieć",
+      "header-crypto": "Kryptografia",
+      "header-hooks": "Skrypty (wykonywane na peerze)",
+      "header-state": "Stan",
+      "display-name": {
+        "label": "Nazwa wyświetlana",
+        "placeholder": "Opisowa nazwa peera"
+      },
+      "linked-user": {
+        "label": "Powiązany użytkownik",
+        "placeholder": "Konto użytkownika, do którego należy ten peer"
+      },
+      "private-key": {
+        "label": "Klucz prywatny",
+        "placeholder": "Klucz prywatny",
+        "local-label": "Wygenerowany lokalnie",
+        "local-help": "Klucz prywatny został wygenerowany w tej przeglądarce i nie jest wysyłany na serwer. Konfiguracja zostanie jednorazowo pobrana przy zapisie.",
+        "help": "Klucz prywatny jest bezpiecznie przechowywany na serwerze. Jeśli użytkownik ma już jego kopię, możesz pominąć to pole. Serwer i tak działa wyłącznie na podstawie klucza publicznego peera."
+      },
+      "public-key": {
+        "label": "Klucz publiczny",
+        "placeholder": "Klucz publiczny"
+      },
+      "preshared-key": {
+        "label": "Klucz współdzielony",
+        "placeholder": "Opcjonalny klucz współdzielony (preshared key)"
+      },
+      "endpoint-public-key": {
+        "label": "Klucz publiczny endpointu",
+        "placeholder": "Klucz publiczny zdalnego endpointu"
+      },
+      "endpoint": {
+        "label": "Adres endpointu",
+        "placeholder": "Adres zdalnego endpointu"
+      },
+      "ip": {
+        "label": "Adresy IP",
+        "placeholder": "Adresy IP (w formacie CIDR)"
+      },
+      "allowed-ip": {
+        "label": "Dozwolone adresy IP",
+        "placeholder": "Dozwolone adresy IP (w formacie CIDR)"
+      },
+      "extra-allowed-ip": {
+        "label": "Dodatkowe dozwolone adresy IP",
+        "placeholder": "Dodatkowe dozwolone adresy IP (po stronie serwera)",
+        "description": "Te adresy IP zostaną dodane jako dozwolone na zdalnym interfejsie WireGuard."
+      },
+      "dns": {
+        "label": "Serwer DNS",
+        "placeholder": "Serwery DNS, które mają być używane"
+      },
+      "dns-search": {
+        "label": "Domeny wyszukiwania DNS",
+        "placeholder": "Sufiksy wyszukiwania DNS"
+      },
+      "keep-alive": {
+        "label": "Interwał keepalive",
+        "placeholder": "Persistent Keepalive (0 = wartość domyślna)"
+      },
+      "mtu": {
+        "label": "MTU",
+        "placeholder": "MTU klienta (0 = wartość domyślna)"
+      },
+      "pre-up": {
+        "label": "Pre-Up",
+        "placeholder": "Jedno lub więcej poleceń bash oddzielonych średnikiem ;"
+      },
+      "post-up": {
+        "label": "Post-Up",
+        "placeholder": "Jedno lub więcej poleceń bash oddzielonych średnikiem ;"
+      },
+      "pre-down": {
+        "label": "Pre-Down",
+        "placeholder": "Jedno lub więcej poleceń bash oddzielonych średnikiem ;"
+      },
+      "post-down": {
+        "label": "Post-Down",
+        "placeholder": "Jedno lub więcej poleceń bash oddzielonych średnikiem ;"
+      },
+      "disabled": {
+        "label": "Peer wyłączony"
+      },
+      "ignore-global": {
+        "label": "Ignoruj ustawienia globalne"
+      },
+      "expires-at": {
+        "label": "Data wygaśnięcia"
+      },
+      "confirm-delete": "Czy na pewno chcesz usunąć peera '{id}'?"
+    },
+    "peer-multi-create": {
+      "headline-peer": "Utwórz wiele peerów",
+      "headline-endpoint": "Utwórz wiele endpointów",
+      "identifiers": {
+        "label": "Identyfikatory użytkowników",
+        "placeholder": "Identyfikatory użytkowników",
+        "description": "Identyfikator użytkownika (nazwa użytkownika), dla którego ma zostać utworzony peer."
+      },
+      "prefix": {
+        "headline-peer": "Peer:",
+        "headline-endpoint": "Endpoint:",
+        "label": "Prefiks nazwy wyświetlanej",
+        "placeholder": "Prefiks",
+        "description": "Prefiks dodawany do nazwy wyświetlanej peerów."
+      }
+    }
+  }
+}
