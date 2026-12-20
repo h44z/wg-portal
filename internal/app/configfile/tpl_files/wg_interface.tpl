@@ -74,7 +74,9 @@ PublicKey = {{ .Interface.KeyPair.PublicKey }}
 PresharedKey = {{ .PresharedKey }}
 {{- end}}
 {{- if eq $.Interface.Type "server"}}
-AllowedIPs = {{ CidrsToString .Interface.Addresses }}{{if ne .ExtraAllowedIPsStr ""}}, {{ .ExtraAllowedIPsStr }}{{end}}
+{{- if or .Interface.Addresses .ExtraAllowedIPsStr}}
+AllowedIPs = {{ CidrsToString .Interface.Addresses }}{{if and .Interface.Addresses .ExtraAllowedIPsStr}}, {{end}}{{ .ExtraAllowedIPsStr }}
+{{- end}}
 {{- end}}
 {{- if eq $.Interface.Type "client"}}
 {{- if .AllowedIPsStr.GetValue}}
