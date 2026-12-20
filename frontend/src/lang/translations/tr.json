@@ -1,0 +1,683 @@
+{
+  "languages": {
+    "tr": "Türkçe"
+  },
+  "general": {
+    "pagination": {
+      "size": "Öğe Sayısı",
+      "all": "Tümü (yavaş)"
+    },
+    "search": {
+      "placeholder": "Ara...",
+      "button": "Ara"
+    },
+    "select-all": "Tümünü seç",
+    "yes": "Evet",
+    "no": "Hayır",
+    "cancel": "İptal",
+    "close": "Kapat",
+    "save": "Kaydet",
+    "delete": "Sil"
+  },
+  "login": {
+    "headline": "Lütfen oturum açın",
+    "username": {
+      "label": "Kullanıcı Adı",
+      "placeholder": "Lütfen kullanıcı adınızı girin"
+    },
+    "password": {
+      "label": "Parola",
+      "placeholder": "Lütfen parolanızı girin"
+    },
+    "button": "Oturum aç",
+    "button-webauthn": "Geçiş Anahtarı Kullan"
+  },
+  "default-password": {
+    "banner-title": "Güvenlik Uyarısı: Varsayılan Parola Kullanılıyor",
+    "banner-message": "Varsayılan yönetici parolası hâlâ kullanımda. Parola değiştirilmeden başka işlem yapılamaz.",
+    "modal-title": "Varsayılan Yönetici Parolasını Değiştir",
+    "modal-warning-heading": "Varsayılan Parola Kullanımda",
+    "modal-warning-text": "Varsayılan yönetici parolası şu anda kullanımda. Kurulumunuzu yetkisiz erişime karşı korumak için parolayı şimdi değiştirmelisiniz.",
+    "modal-warning-note": "Not: Parola değiştirilmeden başka işlem yapılamaz.",
+    "current-label": "Mevcut Parola",
+    "new-label": "Yeni Parola",
+    "confirm-label": "Yeni Parolayı Onayla",
+    "weak-label": "Parola çok kısa.",
+    "mismatch-label": "Parolalar eşleşmiyor.",
+    "same-label": "Yeni parola mevcut paroladan farklı olmalıdır.",
+    "change-button-text": "Parolayı Değiştir",
+    "success-title": "Parola Değiştirildi!",
+    "success-text": "Parola başarıyla değiştirildi. Tüm işlemler artık kullanılabilir."
+  },
+  "peer-config-download": {
+    "headline": "VPN Yapılandırması İndiriliyor",
+    "in-progress": "WireGuard yapılandırmanızın indirilmesi otomatik olarak başlayacaktır. Lütfen bekleyin...",
+    "success-title": "Yapılandırma indirildi",
+    "success-message": "WireGuard yapılandırmanız indirildi.",
+    "error-title": "İndirme başarısız",
+    "error-message": "WireGuard yapılandırması indirilemedi.",
+    "manual-hint": "İndirme otomatik olarak başlamadıysa aşağıdaki düğmeyi kullanın.",
+    "button-retry": "Yapılandırmayı indir",
+    "button-home": "Başlangıç sayfasına git"
+  },
+  "menu": {
+    "home": "Ana Sayfa",
+    "interfaces": "Arayüzler",
+    "users": "Kullanıcılar",
+    "lang": "Dili Değiştir",
+    "profile": "Profilim",
+    "settings": "Ayarlar",
+    "audit": "Denetim Günlüğü",
+    "login": "Giriş Yap",
+    "logout": "Çıkış Yap",
+    "keygen": "Anahtar Oluşturucu",
+    "calculator": "IP Hesaplayıcı"
+  },
+  "home": {
+    "headline": "WireGuard® VPN Portalı",
+    "info-headline": "Daha Fazla Bilgi",
+    "abstract": "WireGuard®, en güncel kriptografiyi kullanan son derece sade, hızlı ve modern bir VPN çözümüdür. IPsec'ten daha hızlı, daha sade, daha hafif ve daha kullanışlı olmayı hedefler; OpenVPN'den belirgin biçimde daha yüksek performans sunmak üzere tasarlanmıştır.",
+    "installation": {
+      "box-header": "WireGuard Kurulumu",
+      "headline": "Kurulum",
+      "content": "İstemci yazılımı kurulum yönergeleri resmi WireGuard web sitesinde bulunabilir.",
+      "button": "Yönergeleri Aç"
+    },
+    "about-wg": {
+      "box-header": "WireGuard Hakkında",
+      "headline": "Hakkında",
+      "content": "WireGuard®, en güncel kriptografiyi kullanan son derece sade, hızlı ve modern bir VPN çözümüdür.",
+      "button": "Daha Fazla"
+    },
+    "about-portal": {
+      "box-header": "WireGuard Portal Hakkında",
+      "headline": "WireGuard Portal",
+      "content": "WireGuard Portal, WireGuard için basit, web tabanlı bir yapılandırma portalıdır.",
+      "button": "Daha Fazla"
+    },
+    "profiles": {
+      "headline": "VPN Profilleri",
+      "abstract": "Kişisel VPN yapılandırmalarınıza kullanıcı profiliniz üzerinden erişebilir ve bunları indirebilirsiniz.",
+      "content": "Yapılandırılmış tüm profillerinizi görmek için aşağıdaki düğmeye tıklayın.",
+      "button": "Profilimi aç"
+    },
+    "admin": {
+      "headline": "Yönetim Alanı",
+      "abstract": "Yönetim alanında WireGuard eşlerini (peer), sunucu arayüzünü ve WireGuard Portal'a giriş yapmasına izin verilen kullanıcıları yönetebilirsiniz.",
+      "content": "",
+      "button-admin": "Sunucu Yönetimini Aç",
+      "button-user": "Kullanıcı Yönetimini Aç"
+    }
+  },
+  "interfaces": {
+    "headline": "Arayüz Yönetimi",
+    "headline-peers": "Mevcut VPN Eşleri",
+    "headline-endpoints": "Mevcut Uç Noktalar",
+    "no-interface": {
+      "default-selection": "Kullanılabilir arayüz yok",
+      "headline": "Arayüz bulunamadı...",
+      "abstract": "Yeni bir WireGuard arayüzü oluşturmak için yukarıdaki artı düğmesine tıklayın."
+    },
+    "no-peer": {
+      "headline": "Kullanılabilir eş yok",
+      "abstract": "Seçili WireGuard arayüzü için şu anda herhangi bir eş bulunmuyor."
+    },
+    "table-heading": {
+      "name": "Ad",
+      "user": "Kullanıcı",
+      "ip": "IP'ler",
+      "endpoint": "Uç Nokta",
+      "status": "Durum"
+    },
+    "interface": {
+      "headline": "Arayüz durumu:",
+      "backend": "Arka Uç",
+      "unknown-backend": "Bilinmiyor",
+      "wrong-backend": "Geçersiz arka uç, bunun yerine yerel WireGuard arka ucu kullanılıyor!",
+      "key": "Açık Anahtar",
+      "endpoint": "Genel Uç Nokta",
+      "port": "Dinleme Bağlantı Noktası",
+      "peers": "Etkin Eşler",
+      "total-peers": "Toplam Eş",
+      "endpoints": "Etkin Uç Noktalar",
+      "total-endpoints": "Toplam Uç Nokta",
+      "ip": "IP Adresi",
+      "default-allowed-ip": "Varsayılan izin verilen IP'ler",
+      "dns": "DNS Sunucuları",
+      "mtu": "MTU",
+      "default-keep-alive": "Varsayılan Keepalive Aralığı",
+      "default-dns": "Varsayılan DNS Sunucuları",
+      "button-show-config": "Yapılandırmayı göster",
+      "button-download-config": "Yapılandırmayı indir",
+      "button-store-config": "wg-quick için yapılandırmayı kaydet",
+      "button-edit": "Arayüzü düzenle"
+    },
+    "button-add-interface": "Arayüz Ekle",
+    "button-add-peer": "Eş Ekle",
+    "button-add-peers": "Birden Çok Eş Ekle",
+    "button-show-peer": "Eşi Göster",
+    "button-edit-peer": "Eşi Düzenle",
+    "button-bulk-delete": "Seçili eşleri sil",
+    "button-bulk-enable": "Seçili eşleri etkinleştir",
+    "button-bulk-disable": "Seçili eşleri devre dışı bırak",
+    "confirm-bulk-delete": "{count} eşi silmek istediğinizden emin misiniz?",
+    "confirm-bulk-disable": "{count} eşi devre dışı bırakmak istediğinizden emin misiniz?",
+    "peer-disabled": "Eş devre dışı, neden:",
+    "peer-expiring": "Eşin süresi şu tarihte doluyor:",
+    "peer-connected": "Bağlı",
+    "peer-not-connected": "Bağlı Değil",
+    "peer-handshake": "Son el sıkışma:",
+    "peer-dynamic": "Dinamik Eş",
+    "peer-dynamic-no-edit": "Bu eş dinamik olarak oluşturulduğundan düzenlenemez veya silinemez."
+  },
+  "users": {
+    "headline": "Kullanıcı Yönetimi",
+    "table-heading": {
+      "id": "Kimlik",
+      "email": "E-posta",
+      "firstname": "Ad",
+      "lastname": "Soyad",
+      "sources": "Kaynaklar",
+      "peers": "Eşler",
+      "admin": "Yönetici"
+    },
+    "no-user": {
+      "headline": "Kullanılabilir kullanıcı yok",
+      "abstract": "WireGuard Portal'a kayıtlı herhangi bir kullanıcı bulunmuyor."
+    },
+    "button-add-user": "Kullanıcı Ekle",
+    "button-show-user": "Kullanıcıyı Göster",
+    "button-edit-user": "Kullanıcıyı Düzenle",
+    "button-bulk-delete": "Seçili kullanıcıları sil",
+    "button-bulk-enable": "Seçili kullanıcıları etkinleştir",
+    "button-bulk-disable": "Seçili kullanıcıları devre dışı bırak",
+    "button-bulk-lock": "Seçili kullanıcıları kilitle",
+    "button-bulk-unlock": "Seçili kullanıcıların kilidini aç",
+    "confirm-bulk-delete": "{count} kullanıcıyı silmek istediğinizden emin misiniz?",
+    "confirm-bulk-disable": "{count} kullanıcıyı devre dışı bırakmak istediğinizden emin misiniz?",
+    "confirm-bulk-lock": "{count} kullanıcıyı kilitlemek istediğinizden emin misiniz?",
+    "user-disabled": "Kullanıcı devre dışı, neden:",
+    "user-locked": "Hesap kilitli, neden:",
+    "admin": "Kullanıcı yönetici yetkilerine sahip",
+    "no-admin": "Kullanıcının yönetici yetkisi yok"
+  },
+  "profile": {
+    "headline": "VPN Eşlerim",
+    "table-heading": {
+      "name": "Ad",
+      "ip": "IP'ler",
+      "stats": "Durum",
+      "interface": "Sunucu Arayüzü"
+    },
+    "no-peer": {
+      "headline": "Kullanılabilir eş yok",
+      "abstract": "Kullanıcı profilinizle ilişkili herhangi bir eş bulunmuyor."
+    },
+    "peer-connected": "Bağlı",
+    "button-add-peer": "Eş Ekle",
+    "button-show-peer": "Eşi Göster",
+    "button-edit-peer": "Eşi Düzenle"
+  },
+  "settings": {
+    "headline": "Ayarlar",
+    "abstract": "Buradan kişisel ayarlarınızı değiştirebilirsiniz.",
+    "api": {
+      "headline": "API Ayarları",
+      "abstract": "Buradan RESTful API ayarlarını yapılandırabilirsiniz.",
+      "active-description": "API şu anda kullanıcı hesabınız için etkin. Tüm API istekleri Basic Auth ile doğrulanır. Kimlik doğrulama için aşağıdaki bilgileri kullanın.",
+      "inactive-description": "API şu anda devre dışı. Etkinleştirmek için aşağıdaki düğmeye basın.",
+      "user-label": "API Kullanıcı Adı:",
+      "user-placeholder": "API kullanıcısı",
+      "token-label": "API Parolası:",
+      "token-placeholder": "API belirteci",
+      "token-created-label": "API erişim izni verilme zamanı: ",
+      "button-disable-title": "API'yi devre dışı bırak; bu işlem mevcut belirteci geçersiz kılar.",
+      "button-disable-text": "API'yi Devre Dışı Bırak",
+      "button-enable-title": "API'yi etkinleştir; bu işlem yeni bir belirteç oluşturur.",
+      "button-enable-text": "API'yi Etkinleştir",
+      "api-link": "API Belgeleri"
+    },
+    "webauthn": {
+      "headline": "Geçiş Anahtarı Ayarları",
+      "abstract": "Geçiş anahtarları (Passkey), parola gerektirmeden kimlik doğrulamanın modern yoludur. Tarayıcınızda güvenli biçimde saklanır ve WireGuard Portal'a giriş yapmak için kullanılabilir.",
+      "active-description": "Kullanıcı hesabınız için şu anda en az bir geçiş anahtarı etkin.",
+      "inactive-description": "Kullanıcı hesabınız için kayıtlı geçiş anahtarı yok. Yeni bir geçiş anahtarı kaydetmek için aşağıdaki düğmeye basın.",
+      "table": {
+        "name": "Ad",
+        "created": "Oluşturulma",
+        "actions": ""
+      },
+      "credentials-list": "Kayıtlı Geçiş Anahtarları",
+      "modal-delete": {
+        "headline": "Geçiş Anahtarını Sil",
+        "abstract": "Bu geçiş anahtarını silmek istediğinizden emin misiniz? Artık bu geçiş anahtarıyla giriş yapamayacaksınız.",
+        "created": "Oluşturulma:",
+        "button-delete": "Sil",
+        "button-cancel": "İptal"
+      },
+      "button-rename-title": "Yeniden adlandır",
+      "button-rename-text": "Geçiş anahtarını yeniden adlandır.",
+      "button-save-title": "Kaydet",
+      "button-save-text": "Geçiş anahtarının yeni adını kaydet.",
+      "button-cancel-title": "İptal",
+      "button-cancel-text": "Geçiş anahtarını yeniden adlandırmayı iptal et.",
+      "button-delete-title": "Sil",
+      "button-delete-text": "Geçiş anahtarını sil. Artık bu geçiş anahtarıyla giriş yapamayacaksınız.",
+      "button-register-title": "Geçiş Anahtarı Kaydet",
+      "button-register-text": "Hesabınızı güvence altına almak için yeni bir geçiş anahtarı kaydedin."
+    },
+    "password": {
+      "headline": "Parola Ayarları",
+      "abstract": "Buradan parolanızı değiştirebilirsiniz.",
+      "current-label": "Mevcut Parola",
+      "new-label": "Yeni Parola",
+      "new-confirm-label": "Yeni Parolayı Onayla",
+      "change-button-text": "Parolayı Değiştir",
+      "invalid-confirm-label": "Parolalar eşleşmiyor",
+      "weak-label": "Parola çok zayıf"
+    }
+  },
+  "audit": {
+    "headline": "Denetim Günlüğü",
+    "abstract": "Burada WireGuard Portal içinde gerçekleştirilen tüm işlemlerin denetim günlüğünü bulabilirsiniz.",
+    "no-entries": {
+      "headline": "Kayıt bulunamadı",
+      "abstract": "Şu anda kaydedilmiş herhangi bir denetim günlüğü yok."
+    },
+    "entries-headline": "Günlük Kayıtları",
+    "table-heading": {
+      "id": "#",
+      "time": "Zaman",
+      "user": "Kullanıcı",
+      "severity": "Önem Düzeyi",
+      "origin": "Kaynak",
+      "message": "Mesaj"
+    }
+  },
+  "keygen": {
+    "headline": "WireGuard Anahtar Oluşturucu",
+    "abstract": "Yeni WireGuard anahtarları oluşturun. Anahtarlar yerel tarayıcınızda üretilir ve hiçbir zaman sunucuya gönderilmez.",
+    "headline-keypair": "Yeni Anahtar Çifti",
+    "headline-preshared-key": "Yeni Önceden Paylaşılan Anahtar",
+    "button-generate": "Oluştur",
+    "private-key": {
+      "label": "Özel Anahtar",
+      "placeholder": "Özel anahtar"
+    },
+    "public-key": {
+      "label": "Açık Anahtar",
+      "placeholder": "Açık anahtar"
+    },
+    "preshared-key": {
+      "label": "Önceden Paylaşılan Anahtar",
+      "placeholder": "Önceden paylaşılan anahtar"
+    }
+  },
+  "calculator": {
+    "headline": "WireGuard IP Hesaplayıcı",
+    "abstract": "WireGuard İzin Verilen IP listesi oluşturun. IP alt ağları yerel tarayıcınızda hesaplanır ve hiçbir zaman sunucuya gönderilmez.",
+    "headline-allowed-ip": "Yeni İzin Verilen IP'ler",
+    "button-exclude-private": "Özel IP Aralıklarını Hariç Tut",
+    "allowed-ip": {
+      "label": "İzin Verilen IP'ler",
+      "placeholder": "0.0.0.0/0, ::/0",
+      "empty": "Değer boş olamaz"
+    },
+    "dissallowed-ip": {
+      "label": "İzin Verilmeyen IP'ler",
+      "placeholder": "10.0.0.0/8, 192.168.0.0/16",
+      "invalid": "Geçersiz adres: {addr}"
+    },
+    "new-allowed-ip": {
+      "label": "İzin Verilen IP'ler",
+      "placeholder": ""
+    }
+  },
+  "modals": {
+    "user-view": {
+      "headline": "Kullanıcı Hesabı:",
+      "tab-user": "Bilgiler",
+      "tab-peers": "Eşler",
+      "headline-info": "Kullanıcı Bilgileri:",
+      "headline-notes": "Notlar:",
+      "email": "E-posta",
+      "firstname": "Ad",
+      "lastname": "Soyad",
+      "phone": "Telefon Numarası",
+      "department": "Departman",
+      "api-enabled": "API Erişimi",
+      "disabled": "Hesap Devre Dışı",
+      "locked": "Hesap Kilitli",
+      "no-peers": "Kullanıcının ilişkili eşi yok.",
+      "peers": {
+        "name": "Ad",
+        "interface": "Arayüz",
+        "ip": "IP'ler"
+      }
+    },
+    "user-edit": {
+      "headline-edit": "Kullanıcıyı düzenle:",
+      "headline-new": "Yeni kullanıcı",
+      "header-general": "Genel",
+      "header-personal": "Kullanıcı Bilgileri",
+      "header-notes": "Notlar",
+      "header-state": "Durum",
+      "identifier": {
+        "label": "Tanımlayıcı",
+        "placeholder": "Benzersiz kullanıcı tanımlayıcısı"
+      },
+      "source": {
+        "label": "Kaynak",
+        "placeholder": "Kullanıcı kaynağı"
+      },
+      "password": {
+        "label": "Parola",
+        "placeholder": "Güçlü bir parola",
+        "description": "Mevcut parolayı korumak için bu alanı boş bırakın.",
+        "too-weak": "Parola çok zayıf. Lütfen daha güçlü bir parola kullanın."
+      },
+      "email": {
+        "label": "E-posta",
+        "placeholder": "E-posta adresi"
+      },
+      "phone": {
+        "label": "Telefon",
+        "placeholder": "Telefon numarası"
+      },
+      "department": {
+        "label": "Departman",
+        "placeholder": "Departman"
+      },
+      "firstname": {
+        "label": "Ad",
+        "placeholder": "Ad"
+      },
+      "lastname": {
+        "label": "Soyad",
+        "placeholder": "Soyad"
+      },
+      "notes": {
+        "label": "Notlar",
+        "placeholder": ""
+      },
+      "disabled": {
+        "label": "Devre dışı (WireGuard bağlantısı ve oturum açma yapılamaz)"
+      },
+      "locked": {
+        "label": "Kilitli (oturum açılamaz, WireGuard bağlantıları çalışmaya devam eder)"
+      },
+      "admin": {
+        "label": "Yönetici"
+      },
+      "persist-local-changes": {
+        "label": "Yerel değişiklikleri kalıcı kıl"
+      },
+      "sync-warning": "Bu senkronize kullanıcıyı değiştirmek için yerel değişiklikleri kalıcı kılma seçeneğini etkinleştirin. Aksi hâlde değişiklikleriniz bir sonraki senkronizasyonda üzerine yazılacaktır.",
+      "confirm-delete": "'{id}' kullanıcısını silmek istediğinizden emin misiniz?"
+    },
+    "interface-view": {
+      "headline": "Arayüz Yapılandırması:"
+    },
+    "interface-edit": {
+      "headline-edit": "Arayüzü Düzenle:",
+      "headline-new": "Yeni Arayüz",
+      "tab-interface": "Arayüz",
+      "tab-peerdef": "Eş Varsayılanları",
+      "header-general": "Genel",
+      "header-network": "Ağ",
+      "header-crypto": "Kriptografi",
+      "header-hooks": "Arayüz Kancaları",
+      "header-peer-hooks": "Kancalar",
+      "header-state": "Durum",
+      "identifier": {
+        "label": "Tanımlayıcı",
+        "placeholder": "Benzersiz arayüz tanımlayıcısı"
+      },
+      "mode": {
+        "label": "Arayüz Modu",
+        "server": "Sunucu Modu",
+        "client": "İstemci Modu",
+        "any": "Bilinmeyen Mod"
+      },
+      "backend": {
+        "label": "Arayüz Arka Ucu",
+        "invalid-label": "Özgün arka uç artık kullanılamıyor, bunun yerine yerel WireGuard arka ucu kullanılıyor!",
+        "local": "Yerel WireGuard Arka Ucu"
+      },
+      "display-name": {
+        "label": "Görünen Ad",
+        "placeholder": "Arayüz için açıklayıcı ad"
+      },
+      "private-key": {
+        "label": "Özel Anahtar",
+        "placeholder": "Özel anahtar"
+      },
+      "public-key": {
+        "label": "Açık Anahtar",
+        "placeholder": "Açık anahtar"
+      },
+      "ip": {
+        "label": "IP Adresleri",
+        "placeholder": "IP Adresleri (CIDR biçiminde)"
+      },
+      "listen-port": {
+        "label": "Dinleme Bağlantı Noktası",
+        "placeholder": "Dinleme bağlantı noktası"
+      },
+      "dns": {
+        "label": "DNS Sunucusu",
+        "placeholder": "Kullanılacak DNS sunucuları"
+      },
+      "dns-search": {
+        "label": "DNS Arama Etki Alanları",
+        "placeholder": "DNS arama ön ekleri"
+      },
+      "mtu": {
+        "label": "MTU",
+        "placeholder": "Arayüz MTU değeri (0 = varsayılanı koru)"
+      },
+      "firewall-mark": {
+        "label": "Güvenlik Duvarı İşareti",
+        "placeholder": "Giden trafiğe uygulanan güvenlik duvarı işareti (0 = otomatik)"
+      },
+      "routing-table": {
+        "label": "Yönlendirme Tablosu",
+        "placeholder": "Yönlendirme tablosu kimliği",
+        "description": "Özel durumlar: off = yolları yönetme, 0 = otomatik"
+      },
+      "pre-up": {
+        "label": "Pre-Up",
+        "placeholder": "; ile ayrılmış bir veya daha fazla bash komutu"
+      },
+      "post-up": {
+        "label": "Post-Up",
+        "placeholder": "; ile ayrılmış bir veya daha fazla bash komutu"
+      },
+      "pre-down": {
+        "label": "Pre-Down",
+        "placeholder": "; ile ayrılmış bir veya daha fazla bash komutu"
+      },
+      "post-down": {
+        "label": "Post-Down",
+        "placeholder": "; ile ayrılmış bir veya daha fazla bash komutu"
+      },
+      "disabled": {
+        "label": "Arayüz Devre Dışı"
+      },
+      "create-default-peer": {
+        "label": "Yeni kullanıcılar için varsayılan eş oluştur"
+      },
+      "save-config": {
+        "label": "wg-quick yapılandırmasını otomatik kaydet"
+      },
+      "defaults": {
+        "endpoint": {
+          "label": "Uç Nokta Adresi",
+          "placeholder": "Uç Nokta Adresi",
+          "description": "Eşlerin bağlanacağı uç nokta adresi (ör. wg.example.com veya wg.example.com:51820)"
+        },
+        "networks": {
+          "label": "IP Ağları",
+          "placeholder": "Ağ Adresleri",
+          "description": "Eşler bu alt ağlardan IP adresi alacaktır."
+        },
+        "allowed-ip": {
+          "label": "İzin Verilen IP Adresleri",
+          "placeholder": "Varsayılan İzin Verilen IP Adresleri"
+        },
+        "mtu": {
+          "label": "MTU",
+          "placeholder": "İstemci MTU değeri (0 = varsayılanı koru)"
+        },
+        "keep-alive": {
+          "label": "Keep Alive Aralığı",
+          "placeholder": "Kalıcı Keepalive (0 = varsayılan)"
+        }
+      },
+      "button-apply-defaults": "Eş Varsayılanlarını Uygula",
+      "button-create-default-peers": "Varsayılan Eşleri Oluştur",
+      "confirm-delete": "'{id}' arayüzünü silmek istediğinizden emin misiniz?"
+    },
+    "peer-view": {
+      "headline-peer": "Eş:",
+      "headline-endpoint": "Uç Nokta:",
+      "section-info": "Eş Bilgileri",
+      "section-status": "Mevcut Durum",
+      "section-config": "Yapılandırma",
+      "identifier": "Tanımlayıcı",
+      "ip": "IP Adresleri",
+      "allowed-ip": "İzin Verilen IP Adresleri",
+      "extra-allowed-ip": "Sunucu Tarafı İzin Verilen IP Adresleri",
+      "user": "İlişkili Kullanıcı",
+      "notes": "Notlar",
+      "expiry-status": "Bitiş Tarihi",
+      "disabled-status": "Devre Dışı Bırakılma Tarihi",
+      "traffic": "Trafik",
+      "connection-status": "Bağlantı İstatistikleri",
+      "upload": "Yüklenen Bayt (Sunucudan Eşe)",
+      "download": "İndirilen Bayt (Eşten Sunucuya)",
+      "pingable": "Ping Atılabilir",
+      "handshake": "Son El Sıkışma",
+      "connected-since": "Bağlantı başlangıcı",
+      "endpoint": "Uç Nokta",
+      "endpoint-key": "Uç Nokta Açık Anahtarı",
+      "keepalive": "Kalıcı Keepalive",
+      "button-download": "Yapılandırmayı indir",
+      "button-email": "Yapılandırmayı e-posta ile gönder",
+      "style-label": "Yapılandırma Biçimi"
+    },
+    "peer-edit": {
+      "headline-edit-peer": "Eşi düzenle:",
+      "headline-edit-endpoint": "Uç noktayı düzenle:",
+      "headline-new-peer": "Eş oluştur",
+      "headline-new-endpoint": "Uç nokta oluştur",
+      "header-general": "Genel",
+      "header-network": "Ağ",
+      "header-crypto": "Kriptografi",
+      "header-hooks": "Kancalar (Eş Üzerinde Çalıştırılır)",
+      "header-state": "Durum",
+      "display-name": {
+        "label": "Görünen Ad",
+        "placeholder": "Eş için açıklayıcı ad"
+      },
+      "linked-user": {
+        "label": "Bağlı Kullanıcı",
+        "placeholder": "Bu eşe sahip olan kullanıcı hesabı"
+      },
+      "private-key": {
+        "label": "Özel Anahtar",
+        "placeholder": "Özel anahtar",
+        "local-label": "Yerel olarak oluşturuldu",
+        "local-help": "Özel anahtar bu tarayıcıda oluşturuldu ve sunucuya gönderilmez. Kaydettiğinizde yapılandırma bir kez indirilir.",
+        "help": "Özel anahtar sunucuda güvenli biçimde saklanır. Kullanıcıda zaten bir kopyası varsa bu alanı boş bırakabilirsiniz. Sunucu yalnızca eşin açık anahtarıyla çalışmaya devam eder."
+      },
+      "public-key": {
+        "label": "Açık Anahtar",
+        "placeholder": "Açık anahtar"
+      },
+      "preshared-key": {
+        "label": "Önceden Paylaşılan Anahtar",
+        "placeholder": "İsteğe bağlı önceden paylaşılan anahtar"
+      },
+      "endpoint-public-key": {
+        "label": "Uç nokta açık anahtarı",
+        "placeholder": "Uzak uç noktanın açık anahtarı"
+      },
+      "endpoint": {
+        "label": "Uç Nokta Adresi",
+        "placeholder": "Uzak uç noktanın adresi"
+      },
+      "ip": {
+        "label": "IP Adresleri",
+        "placeholder": "IP Adresleri (CIDR biçiminde)"
+      },
+      "allowed-ip": {
+        "label": "İzin Verilen IP Adresleri",
+        "placeholder": "İzin Verilen IP Adresleri (CIDR biçiminde)"
+      },
+      "extra-allowed-ip": {
+        "label": "Ek izin verilen IP Adresleri",
+        "placeholder": "Ek izin verilen IP'ler (Sunucu Tarafı)",
+        "description": "Bu IP'ler uzak WireGuard arayüzüne izin verilen IP olarak eklenecektir."
+      },
+      "dns": {
+        "label": "DNS Sunucusu",
+        "placeholder": "Kullanılacak DNS sunucuları"
+      },
+      "dns-search": {
+        "label": "DNS Arama Etki Alanları",
+        "placeholder": "DNS arama ön ekleri"
+      },
+      "keep-alive": {
+        "label": "Keep Alive Aralığı",
+        "placeholder": "Kalıcı Keepalive (0 = varsayılan)"
+      },
+      "mtu": {
+        "label": "MTU",
+        "placeholder": "İstemci MTU değeri (0 = varsayılanı koru)"
+      },
+      "pre-up": {
+        "label": "Pre-Up",
+        "placeholder": "; ile ayrılmış bir veya daha fazla bash komutu"
+      },
+      "post-up": {
+        "label": "Post-Up",
+        "placeholder": "; ile ayrılmış bir veya daha fazla bash komutu"
+      },
+      "pre-down": {
+        "label": "Pre-Down",
+        "placeholder": "; ile ayrılmış bir veya daha fazla bash komutu"
+      },
+      "post-down": {
+        "label": "Post-Down",
+        "placeholder": "; ile ayrılmış bir veya daha fazla bash komutu"
+      },
+      "disabled": {
+        "label": "Eş Devre Dışı"
+      },
+      "ignore-global": {
+        "label": "Genel ayarları yoksay"
+      },
+      "expires-at": {
+        "label": "Bitiş tarihi"
+      },
+      "confirm-delete": "'{id}' eşini silmek istediğinizden emin misiniz?"
+    },
+    "peer-multi-create": {
+      "headline-peer": "Birden çok eş oluştur",
+      "headline-endpoint": "Birden çok uç nokta oluştur",
+      "identifiers": {
+        "label": "Kullanıcı Tanımlayıcıları",
+        "placeholder": "Kullanıcı Tanımlayıcıları",
+        "description": "Eş oluşturulacak kullanıcı tanımlayıcısı (kullanıcı adı)."
+      },
+      "prefix": {
+        "headline-peer": "Eş:",
+        "headline-endpoint": "Uç Nokta:",
+        "label": "Görünen Ad Ön Eki",
+        "placeholder": "Ön ek",
+        "description": "Eşin görünen adının başına eklenen ön ek."
+      }
+    }
+  }
+}
