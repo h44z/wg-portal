@@ -58,7 +58,7 @@ PostDown = {{ .Interface.PostDown }}
 #
 
 {{range .Peers}}
-{{- if not .IsDisabled}}
+{{- if and (not .IsDisabled) (not .ValidateKeys)}}
 [Peer]
 {{/* `friendly_name` used by https://github.com/MindFlavor/prometheus_wireguard_exporter */ -}}
 # friendly_name = {{ .DisplayName }}

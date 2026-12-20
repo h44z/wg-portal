@@ -60,6 +60,31 @@ type Peer struct {
 	IsDynamic bool `gorm:"column:is_dynamic;default:false"` // specifies if the peer is a dynamic object (from Mikrotik)
 }
 
+// ValidateKeys checks the required public key and optional private and preshared keys.
+func (p *Peer) ValidateKeys() error {
+	parse := func(s string) (wgtypes.Key, bool) {
+		key, err := wgtypes.ParseKey(strings.TrimSpace(s))
+		return key, err == nil && key.String() == s
+	}
+
+	public, ok := parse(p.Interface.PublicKey)
+	if !ok {
+		return fmt.Errorf("invalid peer public key: %w", ErrInvalidData)
+	}
+	if p.Interface.PrivateKey != "" {
+		private, ok := parse(p.Interface.PrivateKey)
+		if !ok || private.PublicKey() != public {
+			return fmt.Errorf("invalid or mismatched peer private key: %w", ErrInvalidData)
+		}
+	}
+	if p.PresharedKey != "" {
+		if _, ok := parse(string(p.PresharedKey)); !ok {
+			return fmt.Errorf("invalid peer preshared key: %w", ErrInvalidData)
+		}
+	}
+	return nil
+}
+
 func (p *Peer) IsDisabled() bool {
 	return p.Disabled != nil
 }

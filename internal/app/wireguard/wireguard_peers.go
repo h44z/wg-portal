@@ -368,6 +368,10 @@ func (m Manager) UpdatePeer(ctx context.Context, peer *domain.Peer) (*domain.Pee
 		peer = originalPeer
 	}
 
+	if err := peer.ValidateKeys(); err != nil {
+		return nil, fmt.Errorf("update not allowed: %w", err)
+	}
+
 	// handle peer identifier change (new public key)
 	if existingPeer.Identifier != domain.PeerIdentifier(peer.Interface.PublicKey) {
 		peer.Identifier = domain.PeerIdentifier(peer.Interface.PublicKey) // set new identifier
@@ -648,7 +652,7 @@ func (m Manager) validatePeerCreation(ctx context.Context, _, new *domain.Peer) 
 		return fmt.Errorf("invalid interface: %w", domain.ErrInvalidData)
 	}
 
-	return nil
+	return new.ValidateKeys()
 }
 
 func (m Manager) validatePeerDeletion(ctx context.Context, peer *domain.Peer) error {

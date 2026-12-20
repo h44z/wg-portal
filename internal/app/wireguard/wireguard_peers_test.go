@@ -2,11 +2,14 @@ package wireguard
 
 import (
 	"context"
+	"errors"
 	"testing"
 
 	"github.com/h44z/wg-portal/internal/config"
 	"github.com/h44z/wg-portal/internal/domain"
 )
+
+const testPeerPublicKey = "TrMvSoP4jYQlY6RIzBgbssQqY3vxI2Pi+y71lOWWXX0="
 
 // --- Test mocks ---
 
@@ -154,6 +157,23 @@ func (f *mockDB) GetAllUsers(ctx context.Context) ([]domain.User, error) {
 
 // --- Test ---
 
+func TestCreatePeer_RejectsInvalidKeys(t *testing.T) {
+	ctx := domain.SetUserInfo(t.Context(), &domain.ContextUserInfo{IsAdmin: true})
+	m := Manager{cfg: &config.Config{}, db: &mockDB{}}
+	for name, keys := range map[string]struct{ public, private, preshared string }{
+		"public":     {"invalid", "", ""},
+		"private":    {testPeerPublicKey, "invalid", ""},
+		"mismatched": {testPeerPublicKey, testPeerPublicKey, ""},
+		"preshared":  {testPeerPublicKey, "", "invalid"},
+	} {
+		peer := &domain.Peer{PresharedKey: domain.PreSharedKey(keys.preshared)}
+		peer.Interface.KeyPair = domain.KeyPair{PublicKey: keys.public, PrivateKey: keys.private}
+		if _, err := m.CreatePeer(ctx, peer); !errors.Is(err, domain.ErrInvalidData) {
+			t.Errorf("%s: expected invalid data, got %v", name, err)
+		}
+	}
+}
+
 func TestCreatePeer_SetsIdentifier_FromPublicKey(t *testing.T) {
 	// Arrange
 	cfg := &config.Config{}
@@ -182,7 +202,7 @@ func TestCreatePeer_SetsIdentifier_FromPublicKey(t *testing.T) {
 	userId := domain.UserIdentifier("user@example.com")
 	ctx := domain.SetUserInfo(context.Background(), &domain.ContextUserInfo{Id: userId, IsAdmin: false})
 
-	pubKey := "TEST_PUBLIC_KEY_ABC123"
+	pubKey := testPeerPublicKey
 
 	input := &domain.Peer{
 		Identifier:          "should_be_overwritten",
@@ -238,7 +258,7 @@ func TestCreatePeer_KeepsBrowserGeneratedKeyWithoutPrivateKey(t *testing.T) {
 	userId := domain.UserIdentifier("user@example.com")
 	ctx := domain.SetUserInfo(context.Background(), &domain.ContextUserInfo{Id: userId, IsAdmin: false})
 
-	pubKey := "BROWSER_GENERATED_PUBLIC_KEY"
+	pubKey := testPeerPublicKey
 
 	input := &domain.Peer{
 		UserIdentifier:      userId,

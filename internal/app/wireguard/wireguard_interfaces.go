@@ -1001,6 +1001,10 @@ func extractPfsenseDefaultsFromPeers(peers []domain.PhysicalPeer, listenPort int
 func (m Manager) importPeer(ctx context.Context, in *domain.Interface, p *domain.PhysicalPeer) error {
 	now := time.Now()
 	peer := domain.ConvertPhysicalPeer(p)
+	if err := peer.ValidateKeys(); err != nil {
+		return err
+	}
+
 	peer.BaseModel = domain.BaseModel{
 		CreatedBy: domain.CtxSystemWgImporter,
 		UpdatedBy: domain.CtxSystemWgImporter,

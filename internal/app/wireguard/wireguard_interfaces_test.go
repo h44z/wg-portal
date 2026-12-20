@@ -114,7 +114,7 @@ func TestImportPeer_AddressMapping(t *testing.T) {
 
 			p := &domain.PhysicalPeer{
 				Identifier: "peer1",
-				PublicKey:  "peer1-public-key-is-long-enough",
+				PublicKey:  testPeerPublicKey,
 				AllowedIPs: allowedIPs,
 			}
 

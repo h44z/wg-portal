@@ -36,6 +36,7 @@ func TestGetInterfaceConfig_ServerPeerAllowedIPs(t *testing.T) {
 			require.NoError(t, err)
 
 			peer := domain.Peer{Identifier: "peer1", ExtraAllowedIPsStr: tt.extra}
+			peer.Interface.PublicKey = "TrMvSoP4jYQlY6RIzBgbssQqY3vxI2Pi+y71lOWWXX0="
 			peer.Interface.Addresses = tt.addresses
 
 			r, err := handler.GetInterfaceConfig(&domain.Interface{
@@ -53,4 +54,25 @@ func TestGetInterfaceConfig_ServerPeerAllowedIPs(t *testing.T) {
 			assert.Contains(t, strings.Split(string(out), "\n"), tt.want)
 		})
 	}
+}
+
+func TestExportRejectsInvalidPeerKeys(t *testing.T) {
+	handler, err := newTemplateHandler()
+	require.NoError(t, err)
+	valid := domain.Peer{Identifier: "valid"}
+	valid.Interface.KeyPair, err = domain.NewFreshKeypair()
+	require.NoError(t, err)
+	invalid := valid
+	invalid.Identifier = "invalid"
+	invalid.PresharedKey = domain.PreSharedKey(valid.Interface.PublicKey + "\n")
+
+	r, err := handler.GetInterfaceConfig(&domain.Interface{}, []domain.Peer{invalid, valid})
+	require.NoError(t, err)
+	out, err := io.ReadAll(r)
+	require.NoError(t, err)
+	assert.NotContains(t, string(out), "Peer: invalid")
+	assert.Contains(t, string(out), "Peer: valid")
+
+	_, err = handler.GetPeerConfig(&invalid, domain.ConfigStyleWgQuick)
+	assert.ErrorIs(t, err, domain.ErrInvalidData)
 }
