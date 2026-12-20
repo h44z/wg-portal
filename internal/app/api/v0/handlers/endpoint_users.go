@@ -2,6 +2,7 @@ package handlers
 
 import (
 	"context"
+	"errors"
 	"net/http"
 	"time"
 
@@ -180,8 +181,11 @@ func (e UserEndpoint) handleUpdatePut() http.HandlerFunc {
 
 		updateUser, err := e.userService.UpdateUser(r.Context(), model.NewDomainUser(&user))
 		if err != nil {
-			respond.JSON(w, http.StatusInternalServerError,
-				model.Error{Code: http.StatusInternalServerError, Message: err.Error()})
+			status := http.StatusInternalServerError
+			if errors.Is(err, domain.ErrInvalidData) {
+				status = http.StatusBadRequest
+			}
+			respond.JSON(w, status, model.Error{Code: status, Message: err.Error()})
 			return
 		}
 
