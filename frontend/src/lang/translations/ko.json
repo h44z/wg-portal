@@ -29,7 +29,36 @@
       "label": "비밀번호",
       "placeholder": "비밀번호를 입력하세요"
     },
-    "button": "로그인"
+    "button": "로그인",
+    "button-webauthn": "패스키 사용"
+  },
+  "default-password": {
+    "banner-title": "보안 경고: 기본 비밀번호 사용 중",
+    "banner-message": "기본 관리자 비밀번호를 아직 사용하고 있습니다. 비밀번호를 변경하기 전에는 다른 작업을 할 수 없습니다.",
+    "modal-title": "기본 관리자 비밀번호 변경",
+    "modal-warning-heading": "기본 비밀번호 사용 중",
+    "modal-warning-text": "현재 기본 관리자 비밀번호를 사용하고 있습니다. 설치된 시스템을 무단 액세스로부터 보호하려면 지금 비밀번호를 변경해야 합니다.",
+    "modal-warning-note": "참고: 비밀번호를 변경하기 전에는 다른 작업을 할 수 없습니다.",
+    "current-label": "현재 비밀번호",
+    "new-label": "새 비밀번호",
+    "confirm-label": "새 비밀번호 확인",
+    "weak-label": "비밀번호가 너무 짧습니다.",
+    "mismatch-label": "비밀번호가 일치하지 않습니다.",
+    "same-label": "새 비밀번호는 현재 비밀번호와 달라야 합니다.",
+    "change-button-text": "비밀번호 변경",
+    "success-title": "비밀번호가 변경되었습니다!",
+    "success-text": "비밀번호를 변경했습니다. 이제 모든 작업을 할 수 있습니다."
+  },
+  "peer-config-download": {
+    "headline": "VPN 구성 다운로드",
+    "in-progress": "WireGuard 구성 다운로드가 자동으로 시작됩니다. 잠시 기다려 주세요...",
+    "success-title": "구성 다운로드 완료",
+    "success-message": "WireGuard 구성을 다운로드했습니다.",
+    "error-title": "다운로드 실패",
+    "error-message": "WireGuard 구성을 다운로드하지 못했습니다.",
+    "manual-hint": "다운로드가 자동으로 시작되지 않으면 아래 버튼을 누르세요.",
+    "button-retry": "구성 다운로드",
+    "button-home": "시작 페이지로 이동"
   },
   "menu": {
     "home": "홈",
@@ -40,7 +69,9 @@
     "settings": "설정",
     "audit": "감사 로그",
     "login": "로그인",
-    "logout": "로그아웃"
+    "logout": "로그아웃",
+    "keygen": "키 생성기",
+    "calculator": "IP 계산기"
   },
   "home": {
     "headline": "WireGuard® VPN 포털",
@@ -101,6 +132,8 @@
     "interface": {
       "headline": "인터페이스 상태:",
       "backend": "백엔드",
+      "unknown-backend": "알 수 없음",
+      "wrong-backend": "잘못된 백엔드입니다. 대신 로컬 WireGuard 백엔드를 사용합니다!",
       "key": "공개 키",
       "endpoint": "공개 엔드포인트",
       "port": "수신 포트",
@@ -113,6 +146,7 @@
       "dns": "DNS 서버",
       "mtu": "MTU",
       "default-keep-alive": "기본 Keepalive 간격",
+      "default-dns": "기본 DNS 서버",
       "button-show-config": "구성 보기",
       "button-download-config": "구성 다운로드",
       "button-store-config": "wg-quick용 구성 저장",
@@ -123,6 +157,11 @@
     "button-add-peers": "여러 피어 추가",
     "button-show-peer": "피어 보기",
     "button-edit-peer": "피어 편집",
+    "button-bulk-delete": "선택한 피어 삭제",
+    "button-bulk-enable": "선택한 피어 활성화",
+    "button-bulk-disable": "선택한 피어 비활성화",
+    "confirm-bulk-delete": "피어 {count}개를 삭제하시겠습니까?",
+    "confirm-bulk-disable": "피어 {count}개를 비활성화하시겠습니까?",
     "peer-disabled": "피어가 비활성화됨, 이유:",
     "peer-expiring": "피어 만료 예정:",
     "peer-connected": "연결됨",
@@ -149,6 +188,14 @@
     "button-add-user": "사용자 추가",
     "button-show-user": "사용자 보기",
     "button-edit-user": "사용자 편집",
+    "button-bulk-delete": "선택한 사용자 삭제",
+    "button-bulk-enable": "선택한 사용자 활성화",
+    "button-bulk-disable": "선택한 사용자 비활성화",
+    "button-bulk-lock": "선택한 사용자 잠금",
+    "button-bulk-unlock": "선택한 사용자 잠금 해제",
+    "confirm-bulk-delete": "사용자 {count}명을 삭제하시겠습니까?",
+    "confirm-bulk-disable": "사용자 {count}명을 비활성화하시겠습니까?",
+    "confirm-bulk-lock": "사용자 {count}명을 잠그시겠습니까?",
     "user-disabled": "사용자가 비활성화됨, 이유:",
     "user-locked": "계정이 잠김, 이유:",
     "admin": "사용자에게 관리자 권한이 있습니다",
@@ -189,6 +236,45 @@
       "button-enable-title": "API를 활성화합니다. 새 토큰이 생성됩니다.",
       "button-enable-text": "API 활성화",
       "api-link": "API 문서"
+    },
+    "webauthn": {
+      "headline": "패스키 설정",
+      "abstract": "패스키는 비밀번호 없이 사용자를 인증하는 최신 방식입니다. 패스키는 브라우저에 안전하게 저장되며 WireGuard Portal 로그인에 사용할 수 있습니다.",
+      "active-description": "현재 사용자 계정에 활성화된 패스키가 하나 이상 있습니다.",
+      "inactive-description": "현재 사용자 계정에 등록된 패스키가 없습니다. 새 패스키를 등록하려면 아래 버튼을 누르세요.",
+      "table": {
+        "name": "이름",
+        "created": "생성일",
+        "actions": ""
+      },
+      "credentials-list": "현재 등록된 패스키",
+      "modal-delete": {
+        "headline": "패스키 삭제",
+        "abstract": "이 패스키를 삭제하시겠습니까? 삭제하면 이 패스키로 더 이상 로그인할 수 없습니다.",
+        "created": "생성일:",
+        "button-delete": "삭제",
+        "button-cancel": "취소"
+      },
+      "button-rename-title": "이름 변경",
+      "button-rename-text": "패스키 이름을 변경합니다.",
+      "button-save-title": "저장",
+      "button-save-text": "패스키의 새 이름을 저장합니다.",
+      "button-cancel-title": "취소",
+      "button-cancel-text": "패스키 이름 변경을 취소합니다.",
+      "button-delete-title": "삭제",
+      "button-delete-text": "패스키를 삭제합니다. 삭제하면 이 패스키로 더 이상 로그인할 수 없습니다.",
+      "button-register-title": "패스키 등록",
+      "button-register-text": "계정을 보호할 새 패스키를 등록합니다."
+    },
+    "password": {
+      "headline": "비밀번호 설정",
+      "abstract": "여기에서 비밀번호를 변경할 수 있습니다.",
+      "current-label": "현재 비밀번호",
+      "new-label": "새 비밀번호",
+      "new-confirm-label": "새 비밀번호 확인",
+      "change-button-text": "비밀번호 변경",
+      "invalid-confirm-label": "비밀번호가 일치하지 않습니다",
+      "weak-label": "비밀번호가 너무 약합니다"
     }
   },
   "audit": {
@@ -206,6 +292,45 @@
       "severity": "심각도",
       "origin": "출처",
       "message": "메시지"
+    }
+  },
+  "keygen": {
+    "headline": "WireGuard 키 생성기",
+    "abstract": "새 WireGuard 키를 생성합니다. 키는 로컬 브라우저에서 생성되며 서버로 전송되지 않습니다.",
+    "headline-keypair": "새 키 쌍",
+    "headline-preshared-key": "새 사전 공유 키",
+    "button-generate": "생성",
+    "private-key": {
+      "label": "개인 키",
+      "placeholder": "개인 키"
+    },
+    "public-key": {
+      "label": "공개 키",
+      "placeholder": "공개 키"
+    },
+    "preshared-key": {
+      "label": "사전 공유 키",
+      "placeholder": "사전 공유 키"
+    }
+  },
+  "calculator": {
+    "headline": "WireGuard IP 계산기",
+    "abstract": "WireGuard 허용 IP를 생성합니다. IP 서브넷은 로컬 브라우저에서 생성되며 서버로 전송되지 않습니다.",
+    "headline-allowed-ip": "새 허용 IP",
+    "button-exclude-private": "사설 IP 대역 제외",
+    "allowed-ip": {
+      "label": "허용 IP",
+      "placeholder": "0.0.0.0/0, ::/0",
+      "empty": "값을 비워 둘 수 없습니다"
+    },
+    "dissallowed-ip": {
+      "label": "제외할 IP",
+      "placeholder": "10.0.0.0/8, 192.168.0.0/16",
+      "invalid": "잘못된 주소: {addr}"
+    },
+    "new-allowed-ip": {
+      "label": "허용 IP",
+      "placeholder": ""
     }
   },
   "modals": {
@@ -248,7 +373,8 @@
       "password": {
         "label": "비밀번호",
         "placeholder": "매우 비밀스러운 비밀번호",
-        "description": "현재 비밀번호를 유지하려면 이 필드를 비워 두세요."
+        "description": "현재 비밀번호를 유지하려면 이 필드를 비워 두세요.",
+        "too-weak": "비밀번호가 너무 약합니다. 더 강력한 비밀번호를 사용하세요."
       },
       "email": {
         "label": "이메일",
@@ -282,9 +408,13 @@
       },
       "admin": {
         "label": "관리자 여부"
-      }
+      },
+      "persist-local-changes": {
+        "label": "로컬 변경 사항 유지"
+      },
+      "sync-warning": "동기화된 이 사용자를 수정하려면 로컬 변경 사항 유지를 켜세요. 그렇지 않으면 다음 동기화 때 변경 사항을 덮어씁니다.",
+      "confirm-delete": "사용자 '{id}'를 삭제하시겠습니까?"
     },
-    "confirm-delete": "사용자 '{id}'를 삭제하시겠습니까?",
     "interface-view": {
       "headline": "인터페이스 구성:"
     },
@@ -308,6 +438,11 @@
         "server": "서버 모드",
         "client": "클라이언트 모드",
         "any": "알 수 없는 모드"
+      },
+      "backend": {
+        "label": "인터페이스 백엔드",
+        "invalid-label": "원래 백엔드를 더 이상 사용할 수 없습니다. 대신 로컬 WireGuard 백엔드를 사용합니다!",
+        "local": "로컬 WireGuard 백엔드"
       },
       "display-name": {
         "label": "표시 이름",
@@ -369,6 +504,9 @@
       "disabled": {
         "label": "인터페이스 비활성화됨"
       },
+      "create-default-peer": {
+        "label": "새 사용자에게 기본 피어 생성"
+      },
       "save-config": {
         "label": "wg-quick 구성 자동 저장"
       },
@@ -408,6 +546,8 @@
       "section-config": "구성",
       "identifier": "식별자",
       "ip": "IP 주소",
+      "allowed-ip": "허용된 IP 주소",
+      "extra-allowed-ip": "서버 측 허용 IP 주소",
       "user": "연결된 사용자",
       "notes": "메모",
       "expiry-status": "만료 시각",
@@ -420,8 +560,11 @@
       "handshake": "마지막 핸드셰이크",
       "connected-since": "연결 시작 시각",
       "endpoint": "엔드포인트",
+      "endpoint-key": "엔드포인트 공개 키",
+      "keepalive": "영구 Keepalive",
       "button-download": "구성 다운로드",
-      "button-email": "이메일로 구성 보내기"
+      "button-email": "이메일로 구성 보내기",
+      "style-label": "구성 형식"
     },
     "peer-edit": {
       "headline-edit-peer": "피어 편집:",
@@ -443,7 +586,10 @@
       },
       "private-key": {
         "label": "개인 키",
-        "placeholder": "개인 키"
+        "placeholder": "개인 키",
+        "local-label": "로컬에서 생성됨",
+        "local-help": "개인 키는 이 브라우저에서 생성되었으며 서버로 전송되지 않습니다. 구성은 저장할 때 한 번 다운로드됩니다.",
+        "help": "개인 키는 서버에 안전하게 저장됩니다. 사용자가 이미 사본을 가지고 있다면 이 필드를 비워 두어도 됩니다. 서버는 피어의 공개 키만으로 작동합니다."
       },
       "public-key": {
         "label": "공개 키",
