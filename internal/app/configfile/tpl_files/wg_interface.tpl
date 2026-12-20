@@ -27,7 +27,7 @@ ListenPort = {{ .Interface.ListenPort }}
 MTU = {{.Interface.Mtu}}
 {{- end}}
 {{- if and (ne .Interface.DnsStr "") (eq $.Interface.Type "client")}}
-DNS = {{ .Interface.DnsStr }}
+DNS = {{ .Interface.DnsStr }} {{- if .Interface.DnsSearchStr}}, {{ .Interface.DnsSearchStr }} {{- end}}
 {{- end}}
 {{- if ne .Interface.FirewallMark 0}}
 FwMark = {{.Interface.FirewallMark}}
