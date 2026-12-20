@@ -62,6 +62,9 @@ func (u UserService) UpdateUser(ctx context.Context, user *domain.User) (*domain
 
 	// if this endpoint is used by non-admins, make sure that the user can only modify a specific subset of attributes
 	if !sessionUser.IsAdmin {
+		if user.Password != "" {
+			return nil, fmt.Errorf("%w: use the change-password endpoint to change your password", domain.ErrInvalidData)
+		}
 		user.CopyAdminAttributes(currentUser, u.cfg.Advanced.ApiAdminOnly)
 	}
 

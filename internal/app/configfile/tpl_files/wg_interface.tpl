@@ -27,7 +27,7 @@ ListenPort = {{ .Interface.ListenPort }}
 MTU = {{.Interface.Mtu}}
 {{- end}}
 {{- if and (ne .Interface.DnsStr "") (eq $.Interface.Type "client")}}
-DNS = {{ .Interface.DnsStr }}
+DNS = {{ .Interface.DnsStr }} {{- if .Interface.DnsSearchStr}}, {{ .Interface.DnsSearchStr }} {{- end}}
 {{- end}}
 {{- if ne .Interface.FirewallMark 0}}
 FwMark = {{.Interface.FirewallMark}}
@@ -58,7 +58,7 @@ PostDown = {{ .Interface.PostDown }}
 #
 
 {{range .Peers}}
-{{- if not .IsDisabled}}
+{{- if and (not .IsDisabled) (not .ValidateKeys)}}
 [Peer]
 {{/* `friendly_name` used by https://github.com/MindFlavor/prometheus_wireguard_exporter */ -}}
 # friendly_name = {{ .DisplayName }}
@@ -74,7 +74,9 @@ PublicKey = {{ .Interface.KeyPair.PublicKey }}
 PresharedKey = {{ .PresharedKey }}
 {{- end}}
 {{- if eq $.Interface.Type "server"}}
-AllowedIPs = {{ CidrsToString .Interface.Addresses }}{{if ne .ExtraAllowedIPsStr ""}}, {{ .ExtraAllowedIPsStr }}{{end}}
+{{- if or .Interface.Addresses .ExtraAllowedIPsStr}}
+AllowedIPs = {{ CidrsToString .Interface.Addresses }}{{if and .Interface.Addresses .ExtraAllowedIPsStr}}, {{end}}{{ .ExtraAllowedIPsStr }}
+{{- end}}
 {{- end}}
 {{- if eq $.Interface.Type "client"}}
 {{- if .AllowedIPsStr.GetValue}}
