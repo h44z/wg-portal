@@ -94,8 +94,6 @@ web:
   site_company_name: WireGuard Portal
   site_title: WireGuard Portal
   session_identifier: wgPortalSession
-  session_secret: very_secret
-  csrf_secret: extremely_secret
   request_logging: false
   expose_host_info: false
   cert_file: ""
@@ -959,16 +957,6 @@ Without a valid `external_url`, the login process may fail due to CSRF protectio
 - **Default:** `wgPortalSession`
 - **Environment Variable:** `WG_PORTAL_WEB_SESSION_IDENTIFIER`
 - **Description:** The session identifier for the web frontend.
-
-### `session_secret`
-- **Default:** `very_secret`
-- **Environment Variable:** `WG_PORTAL_WEB_SESSION_SECRET`
-- **Description:** The session secret for the web frontend.
-
-### `csrf_secret`
-- **Default:** `extremely_secret`
-- **Environment Variable:** `WG_PORTAL_WEB_CSRF_SECRET`
-- **Description:** The CSRF secret.
 
 ### `request_logging`
 - **Default:** `false`
