@@ -19,10 +19,6 @@ type WebConfig struct {
 	ListeningAddress string `yaml:"listening_address"`
 	// SessionIdentifier is the session identifier for the web frontend.
 	SessionIdentifier string `yaml:"session_identifier"`
-	// SessionSecret is the session secret for the web frontend.
-	SessionSecret string `yaml:"session_secret"`
-	// CsrfSecret is the CSRF secret.
-	CsrfSecret string `yaml:"csrf_secret"`
 	// SiteTitle is the title that is shown in the web frontend.
 	SiteTitle string `yaml:"site_title"`
 	// SiteCompanyName is the company name that is shown at the bottom of the web frontend.
