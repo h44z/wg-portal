@@ -238,7 +238,7 @@ func (m Manager) handleUserDeletedEvent(user domain.User) {
 
 	deletionTime := time.Now()
 	for _, peer := range userPeers {
-		if peer.IsDisabled() {
+		if peer.IsDisabled() && !m.cfg.Core.DeletePeerAfterUserDeleted {
 			continue // peer is already disabled
 		}
 
