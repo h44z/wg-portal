@@ -595,8 +595,15 @@ func (m Manager) getFreshPeerIpConfig(ctx context.Context, iface *domain.Interfa
 
 	for _, network := range networks {
 		ip := network.NextAddr()
+		broadcast := network.BroadcastAddr()
 
 		for {
+			// the last address of an IPv4 subnet is its broadcast address, /31 subnets do not have one (RFC 3021)
+			isBroadcast := network.IsV4() && network.NetLength < 31 && ip.Addr == broadcast.Addr
+			if !ip.IsValid() || !network.Contains(ip) || isBroadcast {
+				return nil, fmt.Errorf("ip space on subnet %s is exhausted", network.String())
+			}
+
 			ipConflict := false
 			for _, usedIp := range existingIps[network] {
 				if usedIp.Addr == ip.Addr {
@@ -610,10 +617,6 @@ func (m Manager) getFreshPeerIpConfig(ctx context.Context, iface *domain.Interfa
 			}
 
 			ip = ip.NextAddr()
-
-			if !ip.IsValid() {
-				return nil, fmt.Errorf("ip space on subnet %s is exhausted", network.String())
-			}
 		}
 
 		ips = append(ips, ip.HostAddr())
