@@ -92,6 +92,7 @@ const languageFlag = computed(() => {
     zh: "cn",
     ko: "kr",
     es: "es",
+    ar: "sa",
 
   };
   return "fi-" + (langMap[lang] || lang);
@@ -228,6 +229,7 @@ const userDisplayName = computed(() => {
                 <a class="dropdown-item" href="#" @click.prevent="switchLanguage('ru')"><span class="fi fi-ru"></span> Русский</a>
                 <a class="dropdown-item" href="#" @click.prevent="switchLanguage('es')"><span class="fi fi-es"></span> Español</a>
                 <a class="dropdown-item" href="#" @click.prevent="switchLanguage('tr')"><span class="fi fi-tr"></span> Türkçe</a>
+                <a class="dropdown-item" href="#" @click.prevent="switchLanguage('ar')"><span class="fi fi-sa"></span> العربية</a>
                 <a class="dropdown-item" href="#" @click.prevent="switchLanguage('uk')"><span class="fi fi-ua"></span> Українська</a>
                 <a class="dropdown-item" href="#" @click.prevent="switchLanguage('vi')"><span class="fi fi-vn"></span> Tiếng Việt</a>
               </div>

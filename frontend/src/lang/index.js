@@ -12,6 +12,7 @@ import es from './translations/es.json';
 import ja from './translations/ja.json';
 import pl from './translations/pl.json';
 import tr from './translations/tr.json';
+import ar from './translations/ar.json';
 
 import {createI18n} from "vue-i18n";
 
@@ -40,6 +41,7 @@ const i18n = createI18n({
     "ja": ja,
     "pl": pl,
     "tr": tr,
+    "ar": ar,
   }
 });
 

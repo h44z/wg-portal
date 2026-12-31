@@ -1,0 +1,683 @@
+{
+  "languages": {
+    "ar": "العربية"
+  },
+  "general": {
+    "pagination": {
+      "size": "عدد العناصر",
+      "all": "الكل (أبطأ)"
+    },
+    "search": {
+      "placeholder": "بحث...",
+      "button": "بحث"
+    },
+    "select-all": "تحديد الكل",
+    "yes": "نعم",
+    "no": "لا",
+    "cancel": "إلغاء",
+    "close": "إغلاق",
+    "save": "حفظ",
+    "delete": "حذف"
+  },
+  "login": {
+    "headline": "يُرجى تسجيل الدخول",
+    "username": {
+      "label": "اسم المستخدم",
+      "placeholder": "أدخل اسم المستخدم"
+    },
+    "password": {
+      "label": "كلمة المرور",
+      "placeholder": "أدخل كلمة المرور"
+    },
+    "button": "تسجيل الدخول",
+    "button-webauthn": "استخدام مفتاح المرور"
+  },
+  "default-password": {
+    "banner-title": "تحذير أمني: كلمة المرور الافتراضية قيد الاستخدام",
+    "banner-message": "لا تزال كلمة مرور المسؤول الافتراضية قيد الاستخدام. ما لم يتم تغييرها، لا يمكن تنفيذ أي إجراء آخر.",
+    "modal-title": "تغيير كلمة مرور المسؤول الافتراضية",
+    "modal-warning-heading": "كلمة المرور الافتراضية قيد الاستخدام",
+    "modal-warning-text": "كلمة مرور المسؤول الافتراضية قيد الاستخدام حاليًا. لحماية تثبيتك من الوصول غير المصرّح به، عليك تغيير كلمة المرور الآن.",
+    "modal-warning-note": "ملاحظة: ما لم يتم تغيير كلمة المرور، لا يمكن تنفيذ أي إجراء آخر.",
+    "current-label": "كلمة المرور الحالية",
+    "new-label": "كلمة المرور الجديدة",
+    "confirm-label": "تأكيد كلمة المرور الجديدة",
+    "weak-label": "كلمة المرور قصيرة جدًا.",
+    "mismatch-label": "كلمتا المرور غير متطابقتين.",
+    "same-label": "يجب أن تختلف كلمة المرور الجديدة عن كلمة المرور الحالية.",
+    "change-button-text": "تغيير كلمة المرور",
+    "success-title": "تم تغيير كلمة المرور!",
+    "success-text": "تم تغيير كلمة المرور بنجاح. جميع الإجراءات متاحة الآن."
+  },
+  "peer-config-download": {
+    "headline": "تنزيل إعداد VPN",
+    "in-progress": "سيبدأ تنزيل إعداد WireGuard تلقائيًا. يُرجى الانتظار...",
+    "success-title": "تم تنزيل الإعداد",
+    "success-message": "تم تنزيل إعداد WireGuard.",
+    "error-title": "فشل التنزيل",
+    "error-message": "تعذّر تنزيل إعداد WireGuard.",
+    "manual-hint": "إذا لم يبدأ التنزيل تلقائيًا، استخدم الزر أدناه.",
+    "button-retry": "تنزيل الإعداد",
+    "button-home": "الانتقال إلى الصفحة الرئيسية"
+  },
+  "menu": {
+    "home": "الرئيسية",
+    "interfaces": "الواجهات",
+    "users": "المستخدمون",
+    "lang": "تغيير اللغة",
+    "profile": "ملفي الشخصي",
+    "settings": "الإعدادات",
+    "audit": "سجل التدقيق",
+    "login": "تسجيل الدخول",
+    "logout": "تسجيل الخروج",
+    "keygen": "مولّد المفاتيح",
+    "calculator": "حاسبة IP"
+  },
+  "home": {
+    "headline": "بوابة WireGuard® VPN",
+    "info-headline": "مزيد من المعلومات",
+    "abstract": "WireGuard® شبكة VPN حديثة وسريعة وبسيطة للغاية، تعتمد على أحدث تقنيات التشفير. تهدف إلى أن تكون أسرع وأبسط وأخف وأكثر فائدة من IPsec، مع تجنّب التعقيد الكبير. وهي تهدف إلى أداء أفضل بكثير من OpenVPN.",
+    "installation": {
+      "box-header": "تثبيت WireGuard",
+      "headline": "التثبيت",
+      "content": "تجد تعليمات تثبيت برنامج العميل على موقع WireGuard الرسمي.",
+      "button": "فتح التعليمات"
+    },
+    "about-wg": {
+      "box-header": "عن WireGuard",
+      "headline": "عن البرنامج",
+      "content": "WireGuard® شبكة VPN حديثة وسريعة وبسيطة للغاية، تعتمد على أحدث تقنيات التشفير.",
+      "button": "المزيد"
+    },
+    "about-portal": {
+      "box-header": "عن بوابة WireGuard",
+      "headline": "بوابة WireGuard",
+      "content": "بوابة WireGuard بوابة إعداد بسيطة تعمل عبر الويب لـ WireGuard.",
+      "button": "المزيد"
+    },
+    "profiles": {
+      "headline": "ملفات VPN",
+      "abstract": "يمكنك الوصول إلى إعدادات VPN الشخصية وتنزيلها من ملفك الشخصي.",
+      "content": "لعرض جميع ملفاتك المضبوطة اضغط الزر أدناه.",
+      "button": "فتح ملفي الشخصي"
+    },
+    "admin": {
+      "headline": "منطقة الإدارة",
+      "abstract": "في منطقة الإدارة يمكنك إدارة نظراء WireGuard وواجهة الخادم، وكذلك المستخدمين المسموح لهم بتسجيل الدخول إلى بوابة WireGuard.",
+      "content": "",
+      "button-admin": "فتح إدارة الخادم",
+      "button-user": "فتح إدارة المستخدمين"
+    }
+  },
+  "interfaces": {
+    "headline": "إدارة الواجهات",
+    "headline-peers": "نظراء VPN الحاليون",
+    "headline-endpoints": "نقاط النهاية الحالية",
+    "no-interface": {
+      "default-selection": "لا توجد واجهة متاحة",
+      "headline": "لا توجد واجهات...",
+      "abstract": "اضغط زر الإضافة أعلاه لإنشاء واجهة WireGuard جديدة."
+    },
+    "no-peer": {
+      "headline": "لا يوجد نظراء متاحون",
+      "abstract": "لا يوجد حاليًا أي نظراء متاحين للواجهة المحددة."
+    },
+    "table-heading": {
+      "name": "الاسم",
+      "user": "المستخدم",
+      "ip": "عناوين IP",
+      "endpoint": "نقطة النهاية",
+      "status": "الحالة"
+    },
+    "interface": {
+      "headline": "حالة الواجهة لـ",
+      "backend": "الخلفية",
+      "unknown-backend": "غير معروف",
+      "wrong-backend": "خلفية غير صالحة، سيتم استخدام خلفية WireGuard المحلية بدلًا منها!",
+      "key": "المفتاح العام",
+      "endpoint": "نقطة النهاية العامة",
+      "port": "منفذ الاستماع",
+      "peers": "النظراء المفعّلون",
+      "total-peers": "إجمالي النظراء",
+      "endpoints": "نقاط النهاية المفعّلة",
+      "total-endpoints": "إجمالي نقاط النهاية",
+      "ip": "عنوان IP",
+      "default-allowed-ip": "عناوين IP المسموح بها افتراضيًا",
+      "dns": "خوادم DNS",
+      "mtu": "MTU",
+      "default-keep-alive": "فاصل الإبقاء الافتراضي",
+      "default-dns": "خوادم DNS الافتراضية",
+      "button-show-config": "عرض الإعداد",
+      "button-download-config": "تنزيل الإعداد",
+      "button-store-config": "حفظ الإعداد لـ wg-quick",
+      "button-edit": "تعديل الواجهة"
+    },
+    "button-add-interface": "إضافة واجهة",
+    "button-add-peer": "إضافة نظير",
+    "button-add-peers": "إضافة عدة نظراء",
+    "button-show-peer": "عرض النظير",
+    "button-edit-peer": "تعديل النظير",
+    "button-bulk-delete": "حذف النظراء المحددين",
+    "button-bulk-enable": "تفعيل النظراء المحددين",
+    "button-bulk-disable": "تعطيل النظراء المحددين",
+    "confirm-bulk-delete": "هل أنت متأكد من حذف {count} من النظراء؟",
+    "confirm-bulk-disable": "هل أنت متأكد من تعطيل {count} من النظراء؟",
+    "peer-disabled": "النظير معطّل، السبب:",
+    "peer-expiring": "ينتهي النظير في",
+    "peer-connected": "متصل",
+    "peer-not-connected": "غير متصل",
+    "peer-handshake": "آخر مصافحة:",
+    "peer-dynamic": "نظير ديناميكي",
+    "peer-dynamic-no-edit": "هذا النظير مُنشأ ديناميكيًا ولا يمكن تعديله أو حذفه."
+  },
+  "users": {
+    "headline": "إدارة المستخدمين",
+    "table-heading": {
+      "id": "المعرّف",
+      "email": "البريد الإلكتروني",
+      "firstname": "الاسم الأول",
+      "lastname": "اسم العائلة",
+      "sources": "المصادر",
+      "peers": "النظراء",
+      "admin": "مسؤول"
+    },
+    "no-user": {
+      "headline": "لا يوجد مستخدمون",
+      "abstract": "لا يوجد حاليًا مستخدمون مسجّلون في بوابة WireGuard."
+    },
+    "button-add-user": "إضافة مستخدم",
+    "button-show-user": "عرض المستخدم",
+    "button-edit-user": "تعديل المستخدم",
+    "button-bulk-delete": "حذف المستخدمين المحددين",
+    "button-bulk-enable": "تفعيل المستخدمين المحددين",
+    "button-bulk-disable": "تعطيل المستخدمين المحددين",
+    "button-bulk-lock": "قفل المستخدمين المحددين",
+    "button-bulk-unlock": "إلغاء قفل المستخدمين المحددين",
+    "confirm-bulk-delete": "هل أنت متأكد من حذف {count} من المستخدمين؟",
+    "confirm-bulk-disable": "هل أنت متأكد من تعطيل {count} من المستخدمين؟",
+    "confirm-bulk-lock": "هل أنت متأكد من قفل {count} من المستخدمين؟",
+    "user-disabled": "المستخدم معطّل، السبب:",
+    "user-locked": "الحساب مقفل، السبب:",
+    "admin": "المستخدم يملك صلاحيات المسؤول",
+    "no-admin": "المستخدم لا يملك صلاحيات المسؤول"
+  },
+  "profile": {
+    "headline": "نظراء VPN الخاصة بي",
+    "table-heading": {
+      "name": "الاسم",
+      "ip": "عناوين IP",
+      "stats": "الحالة",
+      "interface": "واجهة الخادم"
+    },
+    "no-peer": {
+      "headline": "لا يوجد نظراء متاحون",
+      "abstract": "لا يوجد حاليًا أي نظراء مرتبطين بملفك الشخصي."
+    },
+    "peer-connected": "متصل",
+    "button-add-peer": "إضافة نظير",
+    "button-show-peer": "عرض النظير",
+    "button-edit-peer": "تعديل النظير"
+  },
+  "settings": {
+    "headline": "الإعدادات",
+    "abstract": "هنا يمكنك تغيير إعداداتك الشخصية.",
+    "api": {
+      "headline": "إعدادات API",
+      "abstract": "هنا يمكنك ضبط إعدادات RESTful API.",
+      "active-description": "الـ API مفعّل حاليًا لحسابك. جميع طلبات API تُصادَق باستخدام Basic Auth. استخدم بيانات الاعتماد التالية للمصادقة.",
+      "inactive-description": "الـ API غير مفعّل حاليًا. اضغط الزر أدناه لتفعيله.",
+      "user-label": "اسم مستخدم API:",
+      "user-placeholder": "مستخدم API",
+      "token-label": "كلمة مرور API:",
+      "token-placeholder": "رمز API",
+      "token-created-label": "تم منح الوصول إلى API في: ",
+      "button-disable-title": "تعطيل API، سيؤدي هذا إلى إبطال الرمز الحالي.",
+      "button-disable-text": "تعطيل API",
+      "button-enable-title": "تفعيل API، سيؤدي هذا إلى إنشاء رمز جديد.",
+      "button-enable-text": "تفعيل API",
+      "api-link": "وثائق API"
+    },
+    "webauthn": {
+      "headline": "إعدادات مفاتيح المرور",
+      "abstract": "مفاتيح المرور طريقة حديثة للمصادقة دون الحاجة إلى كلمات مرور. تُحفظ بأمان في متصفحك ويمكن استخدامها لتسجيل الدخول إلى بوابة WireGuard.",
+      "active-description": "يوجد مفتاح مرور واحد على الأقل مفعّل لحسابك.",
+      "inactive-description": "لا توجد مفاتيح مرور مسجّلة لحسابك حاليًا. اضغط الزر أدناه لتسجيل مفتاح مرور جديد.",
+      "table": {
+        "name": "الاسم",
+        "created": "تاريخ الإنشاء",
+        "actions": ""
+      },
+      "credentials-list": "مفاتيح المرور المسجّلة حاليًا",
+      "modal-delete": {
+        "headline": "حذف مفتاح المرور",
+        "abstract": "هل أنت متأكد من حذف مفتاح المرور هذا؟ لن تتمكن من تسجيل الدخول به بعد الآن.",
+        "created": "أُنشئ في:",
+        "button-delete": "حذف",
+        "button-cancel": "إلغاء"
+      },
+      "button-rename-title": "إعادة التسمية",
+      "button-rename-text": "إعادة تسمية مفتاح المرور.",
+      "button-save-title": "حفظ",
+      "button-save-text": "حفظ الاسم الجديد لمفتاح المرور.",
+      "button-cancel-title": "إلغاء",
+      "button-cancel-text": "إلغاء إعادة تسمية مفتاح المرور.",
+      "button-delete-title": "حذف",
+      "button-delete-text": "حذف مفتاح المرور. لن تتمكن من تسجيل الدخول به بعد الآن.",
+      "button-register-title": "تسجيل مفتاح مرور",
+      "button-register-text": "سجّل مفتاح مرور جديدًا لتأمين حسابك."
+    },
+    "password": {
+      "headline": "إعدادات كلمة المرور",
+      "abstract": "هنا يمكنك تغيير كلمة المرور.",
+      "current-label": "كلمة المرور الحالية",
+      "new-label": "كلمة المرور الجديدة",
+      "new-confirm-label": "تأكيد كلمة المرور الجديدة",
+      "change-button-text": "تغيير كلمة المرور",
+      "invalid-confirm-label": "كلمتا المرور غير متطابقتين",
+      "weak-label": "كلمة المرور ضعيفة جدًا"
+    }
+  },
+  "audit": {
+    "headline": "سجل التدقيق",
+    "abstract": "هنا تجد سجل تدقيق لجميع الإجراءات المنفّذة في بوابة WireGuard.",
+    "no-entries": {
+      "headline": "لا توجد مدخلات",
+      "abstract": "لا توجد حاليًا أي سجلات تدقيق."
+    },
+    "entries-headline": "مدخلات السجل",
+    "table-heading": {
+      "id": "#",
+      "time": "الوقت",
+      "user": "المستخدم",
+      "severity": "الخطورة",
+      "origin": "المصدر",
+      "message": "الرسالة"
+    }
+  },
+  "keygen": {
+    "headline": "مولّد مفاتيح WireGuard",
+    "abstract": "أنشئ مفاتيح WireGuard جديدة. تُنشأ المفاتيح في متصفحك المحلي ولا تُرسل إلى الخادم أبدًا.",
+    "headline-keypair": "زوج مفاتيح جديد",
+    "headline-preshared-key": "مفتاح مشترك مسبقًا جديد",
+    "button-generate": "توليد",
+    "private-key": {
+      "label": "المفتاح الخاص",
+      "placeholder": "المفتاح الخاص"
+    },
+    "public-key": {
+      "label": "المفتاح العام",
+      "placeholder": "المفتاح العام"
+    },
+    "preshared-key": {
+      "label": "المفتاح المشترك مسبقًا",
+      "placeholder": "المفتاح المشترك مسبقًا"
+    }
+  },
+  "calculator": {
+    "headline": "حاسبة IP لـ WireGuard",
+    "abstract": "أنشئ عناوين IP المسموح بها لـ WireGuard. تُنشأ الشبكات الفرعية في متصفحك المحلي ولا تُرسل إلى الخادم أبدًا.",
+    "headline-allowed-ip": "عناوين IP مسموح بها جديدة",
+    "button-exclude-private": "استبعاد نطاقات IP الخاصة",
+    "allowed-ip": {
+      "label": "عناوين IP المسموح بها",
+      "placeholder": "0.0.0.0/0, ::/0",
+      "empty": "لا يمكن أن تكون القيمة فارغة"
+    },
+    "dissallowed-ip": {
+      "label": "عناوين IP غير المسموح بها",
+      "placeholder": "10.0.0.0/8, 192.168.0.0/16",
+      "invalid": "عنوان غير صالح: {addr}"
+    },
+    "new-allowed-ip": {
+      "label": "عناوين IP المسموح بها",
+      "placeholder": ""
+    }
+  },
+  "modals": {
+    "user-view": {
+      "headline": "حساب المستخدم:",
+      "tab-user": "المعلومات",
+      "tab-peers": "النظراء",
+      "headline-info": "معلومات المستخدم:",
+      "headline-notes": "ملاحظات:",
+      "email": "البريد الإلكتروني",
+      "firstname": "الاسم الأول",
+      "lastname": "اسم العائلة",
+      "phone": "رقم الهاتف",
+      "department": "القسم",
+      "api-enabled": "الوصول إلى API",
+      "disabled": "الحساب معطّل",
+      "locked": "الحساب مقفل",
+      "no-peers": "لا يوجد نظراء مرتبطون بهذا المستخدم.",
+      "peers": {
+        "name": "الاسم",
+        "interface": "الواجهة",
+        "ip": "عناوين IP"
+      }
+    },
+    "user-edit": {
+      "headline-edit": "تعديل المستخدم:",
+      "headline-new": "مستخدم جديد",
+      "header-general": "عام",
+      "header-personal": "معلومات المستخدم",
+      "header-notes": "ملاحظات",
+      "header-state": "الحالة",
+      "identifier": {
+        "label": "المعرّف",
+        "placeholder": "المعرّف الفريد للمستخدم"
+      },
+      "source": {
+        "label": "المصدر",
+        "placeholder": "مصدر المستخدم"
+      },
+      "password": {
+        "label": "كلمة المرور",
+        "placeholder": "كلمة مرور سرية للغاية",
+        "description": "اترك هذا الحقل فارغًا للإبقاء على كلمة المرور الحالية.",
+        "too-weak": "كلمة المرور ضعيفة جدًا. استخدم كلمة مرور أقوى."
+      },
+      "email": {
+        "label": "البريد الإلكتروني",
+        "placeholder": "عنوان البريد الإلكتروني"
+      },
+      "phone": {
+        "label": "الهاتف",
+        "placeholder": "رقم الهاتف"
+      },
+      "department": {
+        "label": "القسم",
+        "placeholder": "القسم"
+      },
+      "firstname": {
+        "label": "الاسم الأول",
+        "placeholder": "الاسم الأول"
+      },
+      "lastname": {
+        "label": "اسم العائلة",
+        "placeholder": "اسم العائلة"
+      },
+      "notes": {
+        "label": "ملاحظات",
+        "placeholder": ""
+      },
+      "disabled": {
+        "label": "معطّل (لا اتصال WireGuard ولا تسجيل دخول)"
+      },
+      "locked": {
+        "label": "مقفل (لا يمكن تسجيل الدخول، واتصالات WireGuard تعمل)"
+      },
+      "admin": {
+        "label": "مسؤول"
+      },
+      "persist-local-changes": {
+        "label": "الاحتفاظ بالتغييرات المحلية"
+      },
+      "sync-warning": "لتعديل هذا المستخدم المتزامن، فعّل الاحتفاظ بالتغييرات المحلية. وإلا ستُستبدل تغييراتك أثناء المزامنة التالية.",
+      "confirm-delete": "هل أنت متأكد من حذف المستخدم '{id}'؟"
+    },
+    "interface-view": {
+      "headline": "إعداد الواجهة:"
+    },
+    "interface-edit": {
+      "headline-edit": "تعديل الواجهة:",
+      "headline-new": "واجهة جديدة",
+      "tab-interface": "الواجهة",
+      "tab-peerdef": "إعدادات النظير الافتراضية",
+      "header-general": "عام",
+      "header-network": "الشبكة",
+      "header-crypto": "التشفير",
+      "header-hooks": "خطافات الواجهة",
+      "header-peer-hooks": "الخطافات",
+      "header-state": "الحالة",
+      "identifier": {
+        "label": "المعرّف",
+        "placeholder": "المعرّف الفريد للواجهة"
+      },
+      "mode": {
+        "label": "نمط الواجهة",
+        "server": "نمط الخادم",
+        "client": "نمط العميل",
+        "any": "نمط غير معروف"
+      },
+      "backend": {
+        "label": "خلفية الواجهة",
+        "invalid-label": "الخلفية الأصلية لم تعد متاحة، سيتم استخدام خلفية WireGuard المحلية بدلًا منها!",
+        "local": "خلفية WireGuard المحلية"
+      },
+      "display-name": {
+        "label": "الاسم المعروض",
+        "placeholder": "الاسم الوصفي للواجهة"
+      },
+      "private-key": {
+        "label": "المفتاح الخاص",
+        "placeholder": "المفتاح الخاص"
+      },
+      "public-key": {
+        "label": "المفتاح العام",
+        "placeholder": "المفتاح العام"
+      },
+      "ip": {
+        "label": "عناوين IP",
+        "placeholder": "عناوين IP (صيغة CIDR)"
+      },
+      "listen-port": {
+        "label": "منفذ الاستماع",
+        "placeholder": "منفذ الاستماع"
+      },
+      "dns": {
+        "label": "خادم DNS",
+        "placeholder": "خوادم DNS التي ينبغي استخدامها"
+      },
+      "dns-search": {
+        "label": "نطاقات بحث DNS",
+        "placeholder": "بادئات بحث DNS"
+      },
+      "mtu": {
+        "label": "MTU",
+        "placeholder": "MTU الواجهة (0 = الإبقاء على الافتراضي)"
+      },
+      "firewall-mark": {
+        "label": "علامة الجدار الناري",
+        "placeholder": "علامة الجدار الناري المطبّقة على حركة الخروج. (0 = تلقائي)"
+      },
+      "routing-table": {
+        "label": "جدول التوجيه",
+        "placeholder": "معرّف جدول التوجيه",
+        "description": "حالات خاصة: off = عدم إدارة المسارات، 0 = تلقائي"
+      },
+      "pre-up": {
+        "label": "Pre-Up",
+        "placeholder": "أمر bash واحد أو أكثر مفصولة بـ ;"
+      },
+      "post-up": {
+        "label": "Post-Up",
+        "placeholder": "أمر bash واحد أو أكثر مفصولة بـ ;"
+      },
+      "pre-down": {
+        "label": "Pre-Down",
+        "placeholder": "أمر bash واحد أو أكثر مفصولة بـ ;"
+      },
+      "post-down": {
+        "label": "Post-Down",
+        "placeholder": "أمر bash واحد أو أكثر مفصولة بـ ;"
+      },
+      "disabled": {
+        "label": "الواجهة معطّلة"
+      },
+      "create-default-peer": {
+        "label": "إنشاء نظير افتراضي للمستخدمين الجدد"
+      },
+      "save-config": {
+        "label": "حفظ إعداد wg-quick تلقائيًا"
+      },
+      "defaults": {
+        "endpoint": {
+          "label": "عنوان نقطة النهاية",
+          "placeholder": "عنوان نقطة النهاية",
+          "description": "عنوان نقطة النهاية التي سيتصل بها النظراء. (مثل wg.example.com أو wg.example.com:51820)"
+        },
+        "networks": {
+          "label": "شبكات IP",
+          "placeholder": "عناوين الشبكات",
+          "description": "سيحصل النظراء على عناوين IP من هذه الشبكات الفرعية."
+        },
+        "allowed-ip": {
+          "label": "عناوين IP المسموح بها",
+          "placeholder": "عناوين IP المسموح بها افتراضيًا"
+        },
+        "mtu": {
+          "label": "MTU",
+          "placeholder": "MTU العميل (0 = الإبقاء على الافتراضي)"
+        },
+        "keep-alive": {
+          "label": "فاصل الإبقاء على الاتصال",
+          "placeholder": "الإبقاء المستمر (0 = افتراضي)"
+        }
+      },
+      "button-apply-defaults": "تطبيق إعدادات النظير الافتراضية",
+      "button-create-default-peers": "إنشاء النظراء الافتراضيين",
+      "confirm-delete": "هل أنت متأكد من حذف الواجهة '{id}'؟"
+    },
+    "peer-view": {
+      "headline-peer": "النظير:",
+      "headline-endpoint": "نقطة النهاية:",
+      "section-info": "معلومات النظير",
+      "section-status": "الحالة الحالية",
+      "section-config": "الإعداد",
+      "identifier": "المعرّف",
+      "ip": "عناوين IP",
+      "allowed-ip": "عناوين IP المسموح بها",
+      "extra-allowed-ip": "عناوين IP المسموح بها من جهة الخادم",
+      "user": "المستخدم المرتبط",
+      "notes": "ملاحظات",
+      "expiry-status": "ينتهي في",
+      "disabled-status": "عُطّل في",
+      "traffic": "حركة البيانات",
+      "connection-status": "إحصاءات الاتصال",
+      "upload": "البايتات المرسلة (من الخادم إلى النظير)",
+      "download": "البايتات المستلمة (من النظير إلى الخادم)",
+      "pingable": "يستجيب للـ ping",
+      "handshake": "آخر مصافحة",
+      "connected-since": "متصل منذ",
+      "endpoint": "نقطة النهاية",
+      "endpoint-key": "المفتاح العام لنقطة النهاية",
+      "keepalive": "الإبقاء المستمر على الاتصال",
+      "button-download": "تنزيل الإعداد",
+      "button-email": "إرسال الإعداد بالبريد الإلكتروني",
+      "style-label": "نمط الإعداد"
+    },
+    "peer-edit": {
+      "headline-edit-peer": "تعديل النظير:",
+      "headline-edit-endpoint": "تعديل نقطة النهاية:",
+      "headline-new-peer": "إنشاء نظير",
+      "headline-new-endpoint": "إنشاء نقطة نهاية",
+      "header-general": "عام",
+      "header-network": "الشبكة",
+      "header-crypto": "التشفير",
+      "header-hooks": "الخطافات (تُنفَّذ على النظير)",
+      "header-state": "الحالة",
+      "display-name": {
+        "label": "الاسم المعروض",
+        "placeholder": "الاسم الوصفي للنظير"
+      },
+      "linked-user": {
+        "label": "المستخدم المرتبط",
+        "placeholder": "حساب المستخدم المالك لهذا النظير"
+      },
+      "private-key": {
+        "label": "المفتاح الخاص",
+        "placeholder": "المفتاح الخاص",
+        "local-label": "تم توليده محليًا",
+        "local-help": "تم توليد المفتاح الخاص في هذا المتصفح ولم يُرسل إلى الخادم. يُنزَّل الإعداد مرة واحدة عند الحفظ.",
+        "help": "يُحفظ المفتاح الخاص بأمان على الخادم. إذا كان المستخدم يملك نسخة منه، يمكنك ترك هذا الحقل فارغًا. يعمل الخادم بالمفتاح العام للنظير فقط."
+      },
+      "public-key": {
+        "label": "المفتاح العام",
+        "placeholder": "المفتاح العام"
+      },
+      "preshared-key": {
+        "label": "المفتاح المشترك مسبقًا",
+        "placeholder": "مفتاح مشترك مسبقًا اختياري"
+      },
+      "endpoint-public-key": {
+        "label": "المفتاح العام لنقطة النهاية",
+        "placeholder": "المفتاح العام لنقطة النهاية البعيدة"
+      },
+      "endpoint": {
+        "label": "عنوان نقطة النهاية",
+        "placeholder": "عنوان نقطة النهاية البعيدة"
+      },
+      "ip": {
+        "label": "عناوين IP",
+        "placeholder": "عناوين IP (صيغة CIDR)"
+      },
+      "allowed-ip": {
+        "label": "عناوين IP المسموح بها",
+        "placeholder": "عناوين IP المسموح بها (صيغة CIDR)"
+      },
+      "extra-allowed-ip": {
+        "label": "عناوين IP إضافية مسموح بها",
+        "placeholder": "عناوين IP إضافية مسموح بها (من جهة الخادم)",
+        "description": "ستُضاف هذه العناوين إلى واجهة WireGuard البعيدة كعناوين مسموح بها."
+      },
+      "dns": {
+        "label": "خادم DNS",
+        "placeholder": "خوادم DNS التي ينبغي استخدامها"
+      },
+      "dns-search": {
+        "label": "نطاقات بحث DNS",
+        "placeholder": "بادئات بحث DNS"
+      },
+      "keep-alive": {
+        "label": "فاصل الإبقاء على الاتصال",
+        "placeholder": "الإبقاء المستمر (0 = افتراضي)"
+      },
+      "mtu": {
+        "label": "MTU",
+        "placeholder": "MTU العميل (0 = الإبقاء على الافتراضي)"
+      },
+      "pre-up": {
+        "label": "Pre-Up",
+        "placeholder": "أمر bash واحد أو أكثر مفصولة بـ ;"
+      },
+      "post-up": {
+        "label": "Post-Up",
+        "placeholder": "أمر bash واحد أو أكثر مفصولة بـ ;"
+      },
+      "pre-down": {
+        "label": "Pre-Down",
+        "placeholder": "أمر bash واحد أو أكثر مفصولة بـ ;"
+      },
+      "post-down": {
+        "label": "Post-Down",
+        "placeholder": "أمر bash واحد أو أكثر مفصولة بـ ;"
+      },
+      "disabled": {
+        "label": "النظير معطّل"
+      },
+      "ignore-global": {
+        "label": "تجاهل الإعدادات العامة"
+      },
+      "expires-at": {
+        "label": "تاريخ الانتهاء"
+      },
+      "confirm-delete": "هل أنت متأكد من حذف النظير '{id}'؟"
+    },
+    "peer-multi-create": {
+      "headline-peer": "إنشاء عدة نظراء",
+      "headline-endpoint": "إنشاء عدة نقاط نهاية",
+      "identifiers": {
+        "label": "معرّفات المستخدمين",
+        "placeholder": "معرّفات المستخدمين",
+        "description": "معرّف المستخدم (اسم المستخدم) الذي يُنشأ له نظير."
+      },
+      "prefix": {
+        "headline-peer": "النظير:",
+        "headline-endpoint": "نقطة النهاية:",
+        "label": "بادئة الاسم المعروض",
+        "placeholder": "البادئة",
+        "description": "بادئة تُضاف إلى الاسم المعروض للنظراء."
+      }
+    }
+  }
+}
