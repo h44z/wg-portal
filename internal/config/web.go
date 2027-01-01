@@ -35,6 +35,9 @@ type WebConfig struct {
 	// If set and the folder contains at least one file, it overrides the embedded frontend.
 	// If set and the folder is empty or does not exist, the embedded frontend will be written into it on startup.
 	FrontendFilePath string `yaml:"frontend_filepath"`
+	// DisableMailUi hides the "Send configuration via email" button in the web frontend.
+	// Useful when no mail server is available and configurations are only downloaded from the portal.
+	DisableMailUi bool `yaml:"disable_mail_ui"`
 }
 
 func (c *WebConfig) Sanitize() {

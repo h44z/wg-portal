@@ -61,3 +61,20 @@ func TestConfigEndpointSettingsHidesEditableKeysFromAnonymousUsers(t *testing.T)
 		t.Fatalf("expected EditableKeys to be hidden from anonymous users")
 	}
 }
+
+// TestConfigEndpointSettingsExposesMailEnabled pins the MailEnabled flag that
+// frontend/src/components/PeerViewModal.vue uses to show the email button.
+func TestConfigEndpointSettingsExposesMailEnabled(t *testing.T) {
+	for _, disabled := range []bool{true, false} {
+		cfg := &config.Config{}
+		cfg.Web.DisableMailUi = disabled
+
+		if got := getSettings(t, cfg, "user@example.com").MailEnabled; got != !disabled {
+			t.Fatalf("expected MailEnabled=%v with disable_mail_ui=%v, got %v", !disabled, disabled, got)
+		}
+	}
+
+	if getSettings(t, &config.Config{}, domain.CtxUnknownUserId).MailEnabled {
+		t.Fatalf("expected MailEnabled to be hidden from anonymous users")
+	}
+}
