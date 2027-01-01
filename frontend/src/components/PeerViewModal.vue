@@ -235,7 +235,7 @@ function ConfigQrUrl() {
       <div class="flex-fill text-start">
         <button v-if="selectedInterface.Mode !== 'client' && hasStoredPrivateKey" @click.prevent="download" type="button" class="btn btn-primary me-1">{{
           $t('modals.peer-view.button-download') }}</button>
-        <button v-if="selectedInterface.Mode !== 'client' && hasStoredPrivateKey" @click.prevent="email" type="button" class="btn btn-primary me-1">{{
+        <button v-if="selectedInterface.Mode !== 'client' && hasStoredPrivateKey && settings.Setting('MailEnabled')" @click.prevent="email" type="button" class="btn btn-primary me-1">{{
           $t('modals.peer-view.button-email') }}</button>
       </div>
       <button @click.prevent="close" type="button" class="btn btn-secondary">{{ $t('general.close') }}</button>

@@ -6,6 +6,7 @@ type Error struct {
 }
 
 type Settings struct {
+	MailEnabled               bool                   `json:"MailEnabled"`
 	MailLinkOnly              bool                   `json:"MailLinkOnly"`
 	PersistentConfigSupported bool                   `json:"PersistentConfigSupported"`
 	SelfProvisioning          bool                   `json:"SelfProvisioning"`

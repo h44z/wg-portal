@@ -138,6 +138,7 @@ func (e ConfigEndpoint) handleSettingsGet() http.HandlerFunc {
 			})
 		} else {
 			respond.JSON(w, http.StatusOK, model.Settings{
+				MailEnabled:               !e.cfg.Web.DisableMailUi,
 				MailLinkOnly:              e.cfg.Mail.LinkOnly,
 				PersistentConfigSupported: e.cfg.Advanced.ConfigStoragePath != "",
 				SelfProvisioning:          e.cfg.Core.SelfProvisioningAllowed,

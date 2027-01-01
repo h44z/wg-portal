@@ -101,6 +101,7 @@ web:
   cert_file: ""
   key_File: ""
   frontend_filepath: ""
+  disable_mail_ui: false
 
 webhook:
   url: ""
@@ -997,6 +998,11 @@ Without a valid `external_url`, the login process may fail due to CSRF protectio
   - If the directory contains at least one file (recursively), these files are served at `/app`, overriding the embedded frontend assets.
   - If the directory is empty or does not exist on startup, the embedded frontend is copied into this directory automatically and then served.
   - If left empty, the embedded frontend is served and no files are written to disk.
+
+### `disable_mail_ui`
+- **Default:** `false`
+- **Environment Variable:** `WG_PORTAL_WEB_DISABLE_MAIL_UI`
+- **Description:** If `true`, the "Send configuration via email" button is hidden in the web frontend. Use this when no mail server is configured and peer configurations should only be downloaded or shown as a QR code. This only affects the web frontend; the `/api/v0/peer/config-mail` endpoint is not changed.
 
 ---
 
